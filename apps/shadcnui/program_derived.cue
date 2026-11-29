@@ -5,12 +5,6 @@ code: surface: screens: {
 	accordion: {
 		reads: [
 			{table: "accordion_single_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "accordion_single_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "accordion_multi_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "accordion_multi_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "accordion_multi_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "accordion_multi_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "accordion_multi_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "accordion_multi_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: []
@@ -38,45 +32,12 @@ code: surface: screens: {
 	calendar: {
 		reads: [
 			{table: "calendar_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "calendar_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"grid","op":"eq"},{"col":"week","op":"eq"}], embeds: [], orders: ["pos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"grid","op":"eq"},{"col":"week","op":"eq"}], embeds: [], orders: ["pos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"grid","op":"eq"},{"col":"week","op":"eq"}], embeds: [], orders: ["pos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"grid","op":"eq"},{"col":"week","op":"eq"}], embeds: [], orders: ["pos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"grid","op":"eq"},{"col":"week","op":"eq"}], embeds: [], orders: ["pos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"grid","op":"eq"},{"col":"week","op":"eq"}], embeds: [], orders: ["pos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"grid","op":"eq"}], embeds: [], orders: ["pos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"grid","op":"eq"}], embeds: [], orders: ["colpos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [1], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "calendar_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [13], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "calendar_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "calendar_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "calendar_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [15], route: "view", clauses: [{"col":"grid","op":"eq"},{"col":"week","op":"eq"}], embeds: [], orders: ["pos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [15], route: "view", clauses: [{"col":"grid","op":"eq"},{"col":"week","op":"eq"}], embeds: [], orders: ["pos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [15], route: "view", clauses: [{"col":"grid","op":"eq"},{"col":"week","op":"eq"}], embeds: [], orders: ["pos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [15], route: "view", clauses: [{"col":"grid","op":"eq"},{"col":"week","op":"eq"}], embeds: [], orders: ["pos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [15], route: "view", clauses: [{"col":"grid","op":"eq"},{"col":"week","op":"eq"}], embeds: [], orders: ["pos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [15], route: "view", clauses: [{"col":"grid","op":"eq"},{"col":"week","op":"eq"}], embeds: [], orders: ["pos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [15], route: "view", clauses: [{"col":"grid","op":"eq"}], embeds: [], orders: ["pos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [15], route: "view", clauses: [{"col":"grid","op":"eq"}], embeds: [], orders: ["colpos"]},
-			{table: "calendar_cell", kind: "live", nested: true, lists: [15], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
+			{table: "calendar_cell", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"grid","op":"eq"},{"col":"week","op":"eq"}], embeds: [], orders: ["pos"]},
+			{table: "calendar_cell", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"grid","op":"eq"}], embeds: [], orders: ["pos"]},
+			{table: "calendar_cell", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"grid","op":"eq"}], embeds: [], orders: ["colpos"]},
+			{table: "calendar_cell", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: [
-			{table: "calendar_demo", op: "upsert"},
-			{table: "calendar_demo", op: "upsert"},
-			{table: "calendar_demo", op: "upsert"},
-			{table: "calendar_demo", op: "upsert"},
-			{table: "calendar_demo", op: "upsert"},
-			{table: "calendar_demo", op: "upsert"},
-			{table: "calendar_demo", op: "upsert"},
-			{table: "calendar_demo", op: "upsert"},
-			{table: "calendar_demo", op: "upsert"},
-			{table: "calendar_demo", op: "upsert"},
-			{table: "calendar_demo", op: "upsert"},
-			{table: "calendar_demo", op: "upsert"},
-			{table: "calendar_demo", op: "upsert"},
 			{table: "calendar_demo", op: "upsert"},
 		]
 		charts: [
@@ -95,20 +56,9 @@ code: surface: screens: {
 		reads: [
 			{table: "chart_cursor", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "chart_point", kind: "live", nested: true, lists: [0], route: "whole", clauses: [], embeds: [], orders: ["pos"]},
-			{table: "chart_point", kind: "live", nested: true, lists: [0], route: "whole", clauses: [], embeds: [], orders: ["pos"]},
 			{table: "chart_point", kind: "live", nested: true, lists: [0], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "chart_cursor", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: [
-			{table: "chart_cursor", op: "upsert"},
-			{table: "chart_cursor", op: "upsert"},
-			{table: "chart_cursor", op: "upsert"},
-			{table: "chart_cursor", op: "upsert"},
-			{table: "chart_cursor", op: "upsert"},
-			{table: "chart_cursor", op: "upsert"},
-			{table: "chart_cursor", op: "upsert"},
-			{table: "chart_cursor", op: "upsert"},
-			{table: "chart_cursor", op: "upsert"},
 			{table: "chart_cursor", op: "upsert"},
 		]
 		charts: []
@@ -130,11 +80,7 @@ code: surface: screens: {
 		reads: [
 			{table: "checkbox_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "select_all_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "checkbox_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "select_all_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "toggle_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "toggle_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "collapsible_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "collapsible_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: []
@@ -149,7 +95,6 @@ code: surface: screens: {
 	combobox: {
 		reads: [
 			{table: "combobox_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "combobox_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: [
 			{table: "combobox_demo", op: "upsert"},
@@ -162,18 +107,8 @@ code: surface: screens: {
 			{table: "command_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "command_item", kind: "live", nested: true, lists: [0], route: "snapshot", clauses: [{"col":"label","op":"ilike"}], embeds: [], orders: ["pos"]},
 			{table: "command_item", kind: "live", nested: true, lists: [0], route: "snapshot", clauses: [{"col":"label","op":"ilike"}], embeds: [], limit: 1, orders: ["pos"]},
-			{table: "command_item", kind: "live", nested: true, lists: [0], route: "snapshot", clauses: [{"col":"label","op":"ilike"}], embeds: [], limit: 1, orders: ["pos"]},
 		]
 		writes: [
-			{table: "command_demo", op: "upsert"},
-			{table: "command_demo", op: "upsert"},
-			{table: "command_demo", op: "upsert"},
-			{table: "command_demo", op: "upsert"},
-			{table: "command_demo", op: "upsert"},
-			{table: "command_demo", op: "upsert"},
-			{table: "command_demo", op: "upsert"},
-			{table: "command_demo", op: "upsert"},
-			{table: "command_demo", op: "upsert"},
 			{table: "command_demo", op: "upsert"},
 		]
 		charts: [
@@ -183,7 +118,6 @@ code: surface: screens: {
 	}
 	composition: {
 		reads: [
-			{table: "composition_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "composition_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: []
@@ -195,23 +129,10 @@ code: surface: screens: {
 	"data-table": {
 		reads: [
 			{table: "data_cursor", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "data_cursor", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "data_row", kind: "live", nested: true, lists: [1], route: "snapshot", clauses: [{"col":"payer","op":"ilike"}], embeds: [], orders: ["id","amount"]},
-			{table: "data_row", kind: "live", nested: true, lists: [1], route: "snapshot", clauses: [{"col":"payer","op":"ilike"}], embeds: [], limit: 1, orders: ["id","amount"]},
-			{table: "data_cursor", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
+			{table: "data_row", kind: "live", nested: true, lists: [0], route: "snapshot", clauses: [{"col":"payer","op":"ilike"}], embeds: [], orders: ["id","amount"]},
+			{table: "data_row", kind: "live", nested: true, lists: [0], route: "snapshot", clauses: [{"col":"payer","op":"ilike"}], embeds: [], limit: 1, orders: ["id","amount"]},
 		]
 		writes: [
-			{table: "data_cursor", op: "upsert"},
-			{table: "data_cursor", op: "upsert"},
-			{table: "data_cursor", op: "upsert"},
-			{table: "data_cursor", op: "upsert"},
-			{table: "data_cursor", op: "upsert"},
-			{table: "data_cursor", op: "upsert"},
-			{table: "data_cursor", op: "upsert"},
-			{table: "data_cursor", op: "upsert"},
-			{table: "data_cursor", op: "upsert"},
-			{table: "data_cursor", op: "upsert"},
-			{table: "data_cursor", op: "upsert"},
 			{table: "data_cursor", op: "upsert"},
 		]
 		charts: [
@@ -223,7 +144,6 @@ code: surface: screens: {
 		reads: [
 			{table: "form_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "form_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: ["id"]},
-			{table: "form_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: [
 			{table: "form_demo", op: "upsert"},
@@ -241,7 +161,6 @@ code: surface: screens: {
 	"input-otp": {
 		reads: [
 			{table: "otp_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "otp_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: []
 		charts: [
@@ -255,10 +174,6 @@ code: surface: screens: {
 			{table: "menubar_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "menu_option_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "menu_go_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "menu_profile_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "menu_option_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "menu_option_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "context_menu_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "context_menu_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: []
@@ -280,11 +195,6 @@ code: surface: screens: {
 			{table: "nav_sidebar_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "nav_state", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "nav_rail_item", kind: "live", nested: true, lists: [1], route: "whole", clauses: [], embeds: [], orders: ["pos"]},
-			{table: "nav_state", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "nav_rail_item", kind: "live", nested: true, lists: [3], route: "whole", clauses: [], embeds: [], orders: ["pos"]},
-			{table: "nav_sidebar_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "nav_state", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "nav_rail_item", kind: "live", nested: true, lists: [6], route: "whole", clauses: [], embeds: [], orders: ["pos"]},
 		]
 		writes: []
 		charts: [
@@ -301,8 +211,6 @@ code: surface: screens: {
 	pagination: {
 		reads: [
 			{table: "pagination_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "pagination_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "carousel_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "carousel_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: []
@@ -314,7 +222,6 @@ code: surface: screens: {
 	}
 	picker: {
 		reads: [
-			{table: "picker_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "picker_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: []
@@ -338,7 +245,6 @@ code: surface: screens: {
 	questionnaire: {
 		reads: [
 			{table: "quiz_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "quiz_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: []
 		charts: [
@@ -348,7 +254,6 @@ code: surface: screens: {
 	}
 	"radio-group": {
 		reads: [
-			{table: "radio_group_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "radio_group_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: []
@@ -371,7 +276,6 @@ code: surface: screens: {
 		reads: [
 			{table: "select_option", kind: "live", nested: false, lists: [], route: "whole", clauses: [], embeds: [], orders: ["id"]},
 			{table: "select_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "select_option", kind: "live", nested: false, lists: [], route: "whole", clauses: [], embeds: [], orders: ["id"]},
 		]
 		writes: [
 			{table: "select_demo", op: "upsert"},
@@ -389,9 +293,6 @@ code: surface: screens: {
 	slider: {
 		reads: [
 			{table: "slider_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "slider_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "progress_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "slider_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "progress_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: []
@@ -402,9 +303,6 @@ code: surface: screens: {
 	}
 	switch: {
 		reads: [
-			{table: "switch_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "switch_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "switch_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "switch_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: []
@@ -417,9 +315,7 @@ code: surface: screens: {
 	table: {
 		reads: [
 			{table: "table_query", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "table_query", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "table_row", kind: "live", nested: true, lists: [1], route: "snapshot", clauses: [{"col":"payer","op":"ilike"}], embeds: [], orders: ["id"]},
-			{table: "table_query", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
+			{table: "table_row", kind: "live", nested: true, lists: [0], route: "snapshot", clauses: [{"col":"payer","op":"ilike"}], embeds: [], orders: ["id"]},
 		]
 		writes: [
 			{table: "table_row", op: "upsert"},
@@ -432,7 +328,6 @@ code: surface: screens: {
 	tabs: {
 		reads: [
 			{table: "tabs_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "tabs_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: []
 		charts: [
@@ -443,7 +338,6 @@ code: surface: screens: {
 	toast: {
 		reads: [
 			{table: "toast_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "toast_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: []
 		charts: [
@@ -453,8 +347,6 @@ code: surface: screens: {
 	}
 	"toggle-group": {
 		reads: [
-			{table: "toggle_group_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
-			{table: "toggle_group_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 			{table: "toggle_group_demo", kind: "live", nested: false, lists: [], route: "view", clauses: [{"col":"id","op":"eq"}], embeds: [], orders: []},
 		]
 		writes: []
