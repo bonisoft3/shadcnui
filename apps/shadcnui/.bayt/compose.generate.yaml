@@ -4,7 +4,7 @@ services:
     build:
       additional_contexts:
         shadcnui-setup: service:shadcnui-setup
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.generate
       target: generate
       tags:
@@ -20,7 +20,7 @@ services:
     build:
       additional_contexts:
         shadcnui-setup_bayt: service:shadcnui-setup_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.generate
       target: generate_bayt
       args:
@@ -33,7 +33,7 @@ services:
     build:
       additional_contexts:
         shadcnui-setup_srcs: service:shadcnui-setup_srcs
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.generate
       target: generate_srcs
       args:

@@ -4,7 +4,7 @@ services:
     build:
       additional_contexts:
         shadcnui-caddy: service:shadcnui-caddy
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.launch
       target: launch
       tags:
@@ -36,7 +36,7 @@ services:
       additional_contexts:
         shadcnui-build_bayt: service:shadcnui-build_bayt
         shadcnui-caddy_bayt: service:shadcnui-caddy_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.launch
       target: launch_bayt
       args:

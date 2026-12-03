@@ -4,8 +4,8 @@ services:
     build:
       additional_contexts:
         shadcnui-served: service:shadcnui-served
-        root: ..
-      context: ..
+        root: ".."
+      context: ".."
       dockerfile: .bayt/Dockerfile.caddy
       target: caddy
       tags:
@@ -439,7 +439,7 @@ services:
     build:
       additional_contexts:
         shadcnui-served_bayt: service:shadcnui-served_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.caddy
       target: caddy_bayt
       args:
@@ -450,7 +450,7 @@ services:
     scale: 0
   shadcnui-caddy_srcs:
     build:
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.caddy
       target: caddy_srcs
       args:
