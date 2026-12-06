@@ -15,18 +15,21 @@ code: surface: screens: {
 			{table: "accordion_multi_demo", field: "open", writes: []},
 			{table: "accordion_multi_demo", field: "open", writes: []},
 		]
+		controls: []
 		files: {handlers: ["shell/handlers/is-key.js"], adapters: []}
 	}
 	atoms: {
 		reads: []
 		writes: []
 		charts: []
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	breadcrumb: {
 		reads: []
 		writes: []
 		charts: []
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	calendar: {
@@ -44,12 +47,18 @@ code: surface: screens: {
 			{table: "calendar_demo", field: "state", writes: []},
 			{table: "calendar_demo", field: "state", writes: []},
 		]
+		controls: [
+			{table: "calendar_demo", name: "id", type: "hidden", required: false},
+			{table: "calendar_demo", name: "value", type: "hidden", required: false},
+			{table: "calendar_demo", name: "active", type: "hidden", required: false},
+		]
 		files: {handlers: ["shell/handlers/month-step.js"], adapters: []}
 	}
 	catalog: {
 		reads: []
 		writes: []
 		charts: []
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	chart: {
@@ -62,6 +71,10 @@ code: surface: screens: {
 			{table: "chart_cursor", op: "upsert"},
 		]
 		charts: []
+		controls: [
+			{table: "chart_cursor", name: "id", type: "hidden", required: false},
+			{table: "chart_cursor", name: "active", type: "hidden", required: false},
+		]
 		files: {handlers: [], adapters: []}
 	}
 	chat: {
@@ -74,6 +87,17 @@ code: surface: screens: {
 			{table: "chat_row", op: "create"},
 		]
 		charts: []
+		controls: [
+			{table: "chat_row", name: "body", type: "text", required: false, maxlength: 120},
+			{table: "chat_row", name: "kind", type: "hidden", required: false},
+			{table: "chat_row", name: "seat", type: "hidden", required: false},
+			{table: "chat_row", name: "who", type: "hidden", required: false},
+			{table: "chat_row", name: "initials", type: "hidden", required: false},
+			{table: "chat_row", name: "note", type: "hidden", required: false},
+			{table: "chat_row", name: "when", type: "hidden", required: false},
+			{table: "chat_row", name: "state", type: "hidden", required: false},
+			{table: "chat_row", name: "at", type: "hidden", required: false},
+		]
 		files: {handlers: [], adapters: []}
 	}
 	checkbox: {
@@ -90,6 +114,7 @@ code: surface: screens: {
 			{table: "toggle_demo", field: "pressed", writes: []},
 			{table: "collapsible_demo", field: "open", writes: []},
 		]
+		controls: []
 		files: {handlers: ["shell/handlers/flip-of.js", "shell/handlers/roll-up.js"], adapters: []}
 	}
 	combobox: {
@@ -100,6 +125,10 @@ code: surface: screens: {
 			{table: "combobox_demo", op: "upsert"},
 		]
 		charts: []
+		controls: [
+			{table: "combobox_demo", name: "id", type: "hidden", required: false},
+			{table: "combobox_demo", name: "choice", type: "text", required: true},
+		]
 		files: {handlers: [], adapters: []}
 	}
 	command: {
@@ -114,6 +143,11 @@ code: surface: screens: {
 		charts: [
 			{table: "command_demo", field: "state", writes: []},
 		]
+		controls: [
+			{table: "command_demo", name: "id", type: "hidden", required: false},
+			{table: "command_demo", name: "chosen", type: "hidden", required: false},
+			{table: "command_demo", name: "active", type: "hidden", required: false},
+		]
 		files: {handlers: [], adapters: []}
 	}
 	composition: {
@@ -124,6 +158,7 @@ code: surface: screens: {
 		charts: [
 			{table: "composition_demo", field: "phase", writes: []},
 		]
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	"data-table": {
@@ -138,6 +173,13 @@ code: surface: screens: {
 		charts: [
 			{table: "data_cursor", field: "state", writes: []},
 		]
+		controls: [
+			{table: "data_cursor", name: "id", type: "hidden", required: false},
+			{table: "data_cursor", name: "sort", type: "hidden", required: false},
+			{table: "data_cursor", name: "srt_id", type: "hidden", required: false},
+			{table: "data_cursor", name: "srt_amount", type: "hidden", required: false},
+			{table: "data_cursor", name: "cursor", type: "hidden", required: false},
+		]
 		files: {handlers: [], adapters: []}
 	}
 	form: {
@@ -150,12 +192,18 @@ code: surface: screens: {
 			{table: "form_demo", op: "delete"},
 		]
 		charts: []
+		controls: [
+			{table: "form_demo", name: "id", type: "hidden", required: false},
+			{table: "form_demo", name: "handle", type: "text", required: true, maxlength: 24},
+			{table: "form_demo", name: "bio", type: "textarea", required: false, maxlength: 240},
+		]
 		files: {handlers: [], adapters: []}
 	}
 	"hover-card": {
 		reads: []
 		writes: []
 		charts: []
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	"input-otp": {
@@ -166,6 +214,7 @@ code: surface: screens: {
 		charts: [
 			{table: "otp_demo", field: "state", writes: []},
 		]
+		controls: []
 		files: {handlers: ["shell/handlers/has-nondigit.js", "shell/handlers/is-code.js", "shell/handlers/is-digits.js"], adapters: []}
 	}
 	menu: {
@@ -188,6 +237,7 @@ code: surface: screens: {
 			{table: "context_menu_demo", field: "open", writes: []},
 			{table: "context_menu_demo", field: "caret", writes: []},
 		]
+		controls: []
 		files: {handlers: ["shell/handlers/has-prefix.js", "shell/handlers/is-key.js", "shell/handlers/is-printable.js", "shell/handlers/starts-with.js", "shell/handlers/type-into.js"], adapters: []}
 	}
 	navigation: {
@@ -200,12 +250,14 @@ code: surface: screens: {
 		charts: [
 			{table: "nav_sidebar_demo", field: "open", writes: []},
 		]
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	overlays: {
 		reads: []
 		writes: []
 		charts: []
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	pagination: {
@@ -218,6 +270,7 @@ code: surface: screens: {
 			{table: "pagination_demo", field: "page", writes: []},
 			{table: "carousel_demo", field: "slide", writes: []},
 		]
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	picker: {
@@ -228,18 +281,21 @@ code: surface: screens: {
 		charts: [
 			{table: "picker_demo", field: "choice", writes: []},
 		]
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	popover: {
 		reads: []
 		writes: []
 		charts: []
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	primitives: {
 		reads: []
 		writes: []
 		charts: []
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	questionnaire: {
@@ -250,6 +306,7 @@ code: surface: screens: {
 		charts: [
 			{table: "quiz_demo", field: "step", writes: []},
 		]
+		controls: []
 		files: {handlers: ["shell/handlers/unless-answered.js", "shell/handlers/unless-typed.js"], adapters: []}
 	}
 	"radio-group": {
@@ -260,6 +317,7 @@ code: surface: screens: {
 		charts: [
 			{table: "radio_group_demo", field: "value", writes: []},
 		]
+		controls: []
 		files: {handlers: ["shell/handlers/is-key.js"], adapters: []}
 	}
 	resizable: {
@@ -270,6 +328,7 @@ code: surface: screens: {
 		charts: [
 			{table: "resizable_demo", field: "state", writes: []},
 		]
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	select: {
@@ -282,12 +341,18 @@ code: surface: screens: {
 			{table: "select_option", op: "upsert"},
 		]
 		charts: []
+		controls: [
+			{table: "select_demo", name: "id", type: "hidden", required: false},
+			{table: "select_demo", name: "choice", type: "select", required: false},
+			{table: "select_option", name: "id", type: "text", required: true, maxlength: 24},
+		]
 		files: {handlers: [], adapters: []}
 	}
 	sheet: {
 		reads: []
 		writes: []
 		charts: []
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	slider: {
@@ -299,6 +364,7 @@ code: surface: screens: {
 		charts: [
 			{table: "slider_demo", field: "phase", writes: []},
 		]
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	switch: {
@@ -310,6 +376,7 @@ code: surface: screens: {
 			{table: "switch_demo", field: "checked", writes: []},
 			{table: "switch_demo", field: "checked", writes: []},
 		]
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	table: {
@@ -323,6 +390,12 @@ code: surface: screens: {
 		charts: [
 			{table: "table_query", field: "state", writes: []},
 		]
+		controls: [
+			{table: "table_row", name: "id", type: "text", required: true},
+			{table: "table_row", name: "payer", type: "text", required: true},
+			{table: "table_row", name: "status", type: "select", required: true},
+			{table: "table_row", name: "amount", type: "text", required: true},
+		]
 		files: {handlers: [], adapters: []}
 	}
 	tabs: {
@@ -333,6 +406,7 @@ code: surface: screens: {
 		charts: [
 			{table: "tabs_demo", field: "active", writes: []},
 		]
+		controls: []
 		files: {handlers: ["shell/handlers/is-key.js"], adapters: []}
 	}
 	toast: {
@@ -343,6 +417,7 @@ code: surface: screens: {
 		charts: [
 			{table: "toast_demo", field: "state", writes: []},
 		]
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	"toggle-group": {
@@ -353,6 +428,7 @@ code: surface: screens: {
 		charts: [
 			{table: "toggle_group_demo", field: "value", writes: []},
 		]
+		controls: []
 		files: {handlers: ["shell/handlers/is-key.js"], adapters: []}
 	}
 }
