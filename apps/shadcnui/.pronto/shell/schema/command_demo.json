@@ -1,0 +1,54 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "typing",
+      "defaulted": true,
+      "enum": [
+        "typing"
+      ],
+      "name": "state",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "query",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "active",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "chosen",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "message",
+        "marker",
+        "file"
+      ],
+      "name": "kind",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "you",
+        "them",
+        "none"
+      ],
+      "name": "seat",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 24
+      },
+      "name": "who",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 2
+      },
+      "name": "initials",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 120
+      },
+      "name": "body",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 48
+      },
+      "name": "note",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 12
+      },
+      "name": "when",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "name": "at",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "done",
+        "uploading",
+        "error"
+      ],
+      "name": "state",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

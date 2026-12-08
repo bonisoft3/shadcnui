@@ -1,0 +1,6 @@
+{"id":"m1","kind":"message","seat":"them","who":"Ada","initials":"AL","body":"The walk drives the typeahead now — every arrow fires.","note":"","when":"09:58","at":"2026-09-04T09:58:00Z","state":"done"}
+{"id":"m2","kind":"message","seat":"you","who":"You","initials":"YO","body":"Even the one two labels shared a letter with?","note":"","when":"10:01","at":"2026-09-04T10:01:00Z","state":"done"}
+{"id":"m3","kind":"message","seat":"them","who":"Ada","initials":"AL","body":"That one is not drawn any more. It could never have been selected.","note":"","when":"10:02","at":"2026-09-04T10:02:00Z","state":"done"}
+{"id":"k1","kind":"marker","seat":"none","who":"","initials":"","body":"Ada added Grace to the thread","note":"","when":"","at":"2026-09-04T10:03:00Z","state":"done"}
+{"id":"f1","kind":"file","seat":"them","who":"Ada","initials":"AL","body":"walker-trace.json","note":"84 KB · uploading","when":"10:04","at":"2026-09-04T10:04:00Z","state":"uploading"}
+{"id":"m4","kind":"message","seat":"them","who":"Ada","initials":"AL","body":"Trace attached. The advisory is gone on every app.","note":"","when":"10:04","at":"2026-09-04T10:04:30Z","state":"done"}

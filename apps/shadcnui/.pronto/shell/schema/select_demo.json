@@ -1,0 +1,22 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 24
+      },
+      "name": "choice",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

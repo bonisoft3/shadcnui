@@ -1,0 +1,24 @@
+{
+  "path": "/accordion",
+  "screen": "accordion",
+  "nav": {
+    "label": "Accordion",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [
+      "shell/handlers/is-key.js"
+    ],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/accordion.html",
+    "css": "shell/screens/accordion.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

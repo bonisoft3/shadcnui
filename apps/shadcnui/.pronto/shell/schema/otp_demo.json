@@ -1,0 +1,58 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "typing",
+      "defaulted": true,
+      "enum": [
+        "typing",
+        "complete",
+        "verified"
+      ],
+      "name": "state",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 6
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "code",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "invalid",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "disabled",
+      "defaulted": true,
+      "enum": [
+        "",
+        "disabled"
+      ],
+      "name": "blocked",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

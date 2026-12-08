@@ -1,0 +1,218 @@
+{"entity":"SwitchDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"SwitchDemo","col":"checked","cel":"this in ['true', 'false']"}
+{"entity":"TabsDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"TabsDemo","col":"active","cel":"this in ['account', 'password']"}
+{"entity":"TabsDemo","col":"sel_account","cel":"this in ['true', 'false']"}
+{"entity":"TabsDemo","col":"sel_password","cel":"this in ['true', 'false']"}
+{"entity":"TabsDemo","col":"tab_account","cel":"this in ['0', '-1']"}
+{"entity":"TabsDemo","col":"tab_password","cel":"this in ['0', '-1']"}
+{"entity":"PickerDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"PickerDemo","col":"choice","cel":"this in ['apple', 'banana', 'cherry']"}
+{"entity":"PickerDemo","col":"label","cel":"this.size() <= 24"}
+{"entity":"PickerDemo","col":"sel_apple","cel":"this in ['true', 'false']"}
+{"entity":"PickerDemo","col":"sel_banana","cel":"this in ['true', 'false']"}
+{"entity":"PickerDemo","col":"sel_cherry","cel":"this in ['true', 'false']"}
+{"entity":"ToggleGroupDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"ToggleGroupDemo","col":"value","cel":"this in ['left', 'center', 'right']"}
+{"entity":"ToggleGroupDemo","col":"chk_left","cel":"this in ['true', 'false']"}
+{"entity":"ToggleGroupDemo","col":"chk_center","cel":"this in ['true', 'false']"}
+{"entity":"ToggleGroupDemo","col":"chk_right","cel":"this in ['true', 'false']"}
+{"entity":"ToggleGroupDemo","col":"tab_left","cel":"this in ['0', '-1']"}
+{"entity":"ToggleGroupDemo","col":"tab_center","cel":"this in ['0', '-1']"}
+{"entity":"ToggleGroupDemo","col":"tab_right","cel":"this in ['0', '-1']"}
+{"entity":"AccordionSingleDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"AccordionSingleDemo","col":"open","cel":"this in ['none', 'shipping', 'returns', 'support']"}
+{"entity":"AccordionSingleDemo","col":"exp_shipping","cel":"this in ['true', 'false']"}
+{"entity":"AccordionSingleDemo","col":"exp_returns","cel":"this in ['true', 'false']"}
+{"entity":"AccordionSingleDemo","col":"exp_support","cel":"this in ['true', 'false']"}
+{"entity":"AccordionSingleDemo","col":"caret","cel":"this in ['shipping', 'returns', 'support']"}
+{"entity":"AccordionSingleDemo","col":"cur_shipping","cel":"this in ['true', 'false']"}
+{"entity":"AccordionSingleDemo","col":"cur_returns","cel":"this in ['true', 'false']"}
+{"entity":"AccordionSingleDemo","col":"cur_support","cel":"this in ['true', 'false']"}
+{"entity":"AccordionMultiDemo","col":"id","cel":"this in ['shipping', 'returns', 'support']"}
+{"entity":"AccordionMultiDemo","col":"open","cel":"this in ['true', 'false']"}
+{"entity":"ComboboxDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"ComboboxDemo","col":"choice","cel":"this in ['Next.js', 'SvelteKit', 'Nuxt', 'Remix', 'Astro']"}
+{"entity":"CheckboxDemo","col":"id","cel":"this in ['terms']"}
+{"entity":"CheckboxDemo","col":"checked","cel":"this in ['true', 'false']"}
+{"entity":"SelectAllDemo","col":"id","cel":"this in ['all']"}
+{"entity":"SelectAllDemo","col":"phase","cel":"this in ['live']"}
+{"entity":"SelectAllDemo","col":"checked","cel":"this in ['true', 'false', 'mixed']"}
+{"entity":"SelectAllDemo","col":"inc_docs","cel":"this in ['true', 'false']"}
+{"entity":"SelectAllDemo","col":"inc_images","cel":"this in ['true', 'false']"}
+{"entity":"SelectAllDemo","col":"inc_archive","cel":"this in ['true', 'false']"}
+{"entity":"ToggleDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"ToggleDemo","col":"pressed","cel":"this in ['true', 'false']"}
+{"entity":"CollapsibleDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"CollapsibleDemo","col":"open","cel":"this in ['true', 'false']"}
+{"entity":"RadioGroupDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"RadioGroupDemo","col":"value","cel":"this in ['starter', 'pro', 'team']"}
+{"entity":"RadioGroupDemo","col":"chk_starter","cel":"this in ['true', 'false']"}
+{"entity":"RadioGroupDemo","col":"chk_pro","cel":"this in ['true', 'false']"}
+{"entity":"RadioGroupDemo","col":"chk_team","cel":"this in ['true', 'false']"}
+{"entity":"RadioGroupDemo","col":"tab_starter","cel":"this in ['0', '-1']"}
+{"entity":"RadioGroupDemo","col":"tab_pro","cel":"this in ['0', '-1']"}
+{"entity":"RadioGroupDemo","col":"tab_team","cel":"this in ['0', '-1']"}
+{"entity":"PaginationDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"PaginationDemo","col":"page","cel":"this in ['p1', 'p2', 'p3', 'p4', 'p5']"}
+{"entity":"PaginationDemo","col":"cur_p1","cel":"this in ['page', 'false']"}
+{"entity":"PaginationDemo","col":"cur_p2","cel":"this in ['page', 'false']"}
+{"entity":"PaginationDemo","col":"cur_p3","cel":"this in ['page', 'false']"}
+{"entity":"PaginationDemo","col":"cur_p4","cel":"this in ['page', 'false']"}
+{"entity":"PaginationDemo","col":"cur_p5","cel":"this in ['page', 'false']"}
+{"entity":"PaginationDemo","col":"dis_prev","cel":"this in ['', 'disabled']"}
+{"entity":"PaginationDemo","col":"dis_next","cel":"this in ['', 'disabled']"}
+{"entity":"CarouselDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"CarouselDemo","col":"slide","cel":"this in ['s1', 's2', 's3', 's4']"}
+{"entity":"CarouselDemo","col":"cur_s1","cel":"this in ['true', 'false']"}
+{"entity":"CarouselDemo","col":"cur_s2","cel":"this in ['true', 'false']"}
+{"entity":"CarouselDemo","col":"cur_s3","cel":"this in ['true', 'false']"}
+{"entity":"CarouselDemo","col":"cur_s4","cel":"this in ['true', 'false']"}
+{"entity":"CarouselDemo","col":"dis_prev","cel":"this in ['', 'disabled']"}
+{"entity":"CarouselDemo","col":"dis_next","cel":"this in ['', 'disabled']"}
+{"entity":"ToastDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"ToastDemo","col":"state","cel":"this in ['closed', 'open']"}
+{"entity":"SliderDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"SliderDemo","col":"phase","cel":"this in ['live']"}
+{"entity":"SliderDemo","col":"volume","cel":"this >= 0 && this <= 100"}
+{"entity":"ProgressDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"ProgressDemo","col":"done","cel":"this >= 0 && this <= 100"}
+{"entity":"ResizableDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"ResizableDemo","col":"state","cel":"this == 'sizing'"}
+{"entity":"ResizableDemo","col":"split","cel":"this >= 15 && this <= 85"}
+{"entity":"CommandDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"CommandDemo","col":"state","cel":"this == 'typing'"}
+{"entity":"CommandDemo","col":"query","cel":"this.size() <= 64"}
+{"entity":"CommandDemo","col":"active","cel":"this.size() <= 32"}
+{"entity":"CommandDemo","col":"chosen","cel":"this.size() <= 32"}
+{"entity":"CommandItem","col":"id","cel":"this.size() <= 32"}
+{"entity":"CommandItem","col":"label","cel":"this.size() <= 32"}
+{"entity":"CommandItem","col":"group","cel":"this.size() <= 32"}
+{"entity":"CommandItem","col":"pos","cel":"this >= 1"}
+{"entity":"SelectDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"SelectDemo","col":"choice","cel":"this.size() <= 24"}
+{"entity":"SelectOption","col":"id","cel":"this.size() >= 1 && this.size() <= 24"}
+{"entity":"MenuOptionDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"MenuOptionDemo","col":"chk_bookmarks","cel":"this in ['true', 'false']"}
+{"entity":"MenuOptionDemo","col":"chk_urls","cel":"this in ['true', 'false']"}
+{"entity":"MenuOptionDemo","col":"caret","cel":"this in ['bookmarks', 'urls']"}
+{"entity":"MenuOptionDemo","col":"cur_bookmarks","cel":"this in ['true', 'false']"}
+{"entity":"MenuOptionDemo","col":"cur_urls","cel":"this in ['true', 'false']"}
+{"entity":"MenuOptionDemo","col":"prefix","cel":"this.size() <= 32"}
+{"entity":"MenuGoDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"MenuGoDemo","col":"caret","cel":"this in ['tabs', 'accordion', 'toast']"}
+{"entity":"MenuGoDemo","col":"cur_tabs","cel":"this in ['true', 'false']"}
+{"entity":"MenuGoDemo","col":"cur_accordion","cel":"this in ['true', 'false']"}
+{"entity":"MenuGoDemo","col":"cur_toast","cel":"this in ['true', 'false']"}
+{"entity":"MenuGoDemo","col":"prefix","cel":"this.size() <= 32"}
+{"entity":"MenubarDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"MenubarDemo","col":"caret","cel":"this in ['view', 'go']"}
+{"entity":"MenubarDemo","col":"cur_view","cel":"this in ['true', 'false']"}
+{"entity":"MenubarDemo","col":"cur_go","cel":"this in ['true', 'false']"}
+{"entity":"MenubarDemo","col":"tab_view","cel":"this in ['0', '-1']"}
+{"entity":"MenubarDemo","col":"tab_go","cel":"this in ['0', '-1']"}
+{"entity":"ContextMenuDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"ContextMenuDemo","col":"open","cel":"this in ['true', 'false']"}
+{"entity":"ContextMenuDemo","col":"x","cel":"this >= 0 && this <= 1000"}
+{"entity":"ContextMenuDemo","col":"y","cel":"this >= 0 && this <= 1000"}
+{"entity":"ContextMenuDemo","col":"caret","cel":"this in ['popover', 'sheet', 'overlays']"}
+{"entity":"ContextMenuDemo","col":"cur_popover","cel":"this in ['true', 'false']"}
+{"entity":"ContextMenuDemo","col":"cur_sheet","cel":"this in ['true', 'false']"}
+{"entity":"ContextMenuDemo","col":"cur_overlays","cel":"this in ['true', 'false']"}
+{"entity":"ContextMenuDemo","col":"prefix","cel":"this.size() <= 32"}
+{"entity":"MenuProfileDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"MenuProfileDemo","col":"profile","cel":"this in ['andy', 'benoit', 'luis']"}
+{"entity":"MenuProfileDemo","col":"chk_andy","cel":"this in ['true', 'false']"}
+{"entity":"MenuProfileDemo","col":"chk_benoit","cel":"this in ['true', 'false']"}
+{"entity":"MenuProfileDemo","col":"chk_luis","cel":"this in ['true', 'false']"}
+{"entity":"MenuProfileDemo","col":"caret","cel":"this in ['switch', 'checkbox', 'radio_group', 'andy', 'benoit', 'luis']"}
+{"entity":"MenuProfileDemo","col":"cur_switch","cel":"this in ['true', 'false']"}
+{"entity":"MenuProfileDemo","col":"cur_checkbox","cel":"this in ['true', 'false']"}
+{"entity":"MenuProfileDemo","col":"cur_radio_group","cel":"this in ['true', 'false']"}
+{"entity":"MenuProfileDemo","col":"cur_andy","cel":"this in ['true', 'false']"}
+{"entity":"MenuProfileDemo","col":"cur_benoit","cel":"this in ['true', 'false']"}
+{"entity":"MenuProfileDemo","col":"cur_luis","cel":"this in ['true', 'false']"}
+{"entity":"MenuProfileDemo","col":"prefix","cel":"this.size() <= 32"}
+{"entity":"FormDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"FormDemo","col":"handle","cel":"this.matches('^[a-z][a-z0-9_]{2,23}$')"}
+{"entity":"FormDemo","col":"bio","cel":"this.size() <= 240"}
+{"entity":"TableRow","col":"id","cel":"this.size() >= 1 && this.size() <= 24"}
+{"entity":"TableRow","col":"payer","cel":"this.size() <= 48"}
+{"entity":"TableRow","col":"status","cel":"this in ['Paid', 'Pending', 'Unpaid']"}
+{"entity":"TableRow","col":"amount","cel":"this.size() <= 12"}
+{"entity":"TableQuery","col":"id","cel":"this.size() <= 64"}
+{"entity":"TableQuery","col":"state","cel":"this in ['pending', 'typing']"}
+{"entity":"TableQuery","col":"query","cel":"this.size() <= 48"}
+{"entity":"DataRow","col":"id","cel":"this.size() >= 1 && this.size() <= 24"}
+{"entity":"DataRow","col":"payer","cel":"this.size() <= 48"}
+{"entity":"DataRow","col":"status","cel":"this in ['Paid', 'Pending', 'Unpaid']"}
+{"entity":"DataRow","col":"amount","cel":"this.size() <= 12"}
+{"entity":"DataCursor","col":"id","cel":"this.size() <= 64"}
+{"entity":"DataCursor","col":"state","cel":"this == 'typing'"}
+{"entity":"DataCursor","col":"query","cel":"this.size() <= 48"}
+{"entity":"DataCursor","col":"cursor","cel":"this.size() <= 24"}
+{"entity":"DataCursor","col":"sort","cel":"this in ['id_asc', 'id_desc', 'amount_asc', 'amount_desc']"}
+{"entity":"DataCursor","col":"srt_id","cel":"this in ['ascending', 'descending', 'none']"}
+{"entity":"DataCursor","col":"srt_amount","cel":"this in ['ascending', 'descending', 'none']"}
+{"entity":"NavRailItem","col":"id","cel":"this.matches('^[a-z-]{1,32}$')"}
+{"entity":"NavRailItem","col":"label","cel":"this.size() <= 32"}
+{"entity":"NavRailItem","col":"route","cel":"this.matches('^[a-z-]{1,32}$')"}
+{"entity":"NavRailItem","col":"pos","cel":"this >= 1 && this <= 99"}
+{"entity":"NavState","col":"id","cel":"this.size() <= 64"}
+{"entity":"NavState","col":"current","cel":"this.matches('^[a-z-]{1,32}$')"}
+{"entity":"NavSidebarDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"NavSidebarDemo","col":"open","cel":"this in ['true', 'false']"}
+{"entity":"OtpDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"OtpDemo","col":"state","cel":"this in ['typing', 'complete', 'verified']"}
+{"entity":"OtpDemo","col":"code","cel":"this.size() <= 6"}
+{"entity":"OtpDemo","col":"invalid","cel":"this in ['true', 'false']"}
+{"entity":"OtpDemo","col":"blocked","cel":"this in ['', 'disabled']"}
+{"entity":"ChartPoint","col":"id","cel":"this.size() <= 16"}
+{"entity":"ChartPoint","col":"label","cel":"this.size() <= 24"}
+{"entity":"ChartPoint","col":"value","cel":"this >= 0"}
+{"entity":"ChartPoint","col":"pos","cel":"this >= 1 && this <= 24"}
+{"entity":"ChartPoint","col":"nxt_value","cel":"this >= 0"}
+{"entity":"ChartCursor","col":"id","cel":"this.size() <= 64"}
+{"entity":"ChartCursor","col":"active","cel":"this.size() <= 16"}
+{"entity":"CompositionDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"CompositionDemo","col":"phase","cel":"this in ['live']"}
+{"entity":"CompositionDemo","col":"query","cel":"this.size() <= 64"}
+{"entity":"CompositionDemo","col":"last","cel":"this.size() <= 32"}
+{"entity":"ChatRow","col":"id","cel":"this.size() <= 64"}
+{"entity":"ChatRow","col":"kind","cel":"this in ['message', 'marker', 'file']"}
+{"entity":"ChatRow","col":"seat","cel":"this in ['you', 'them', 'none']"}
+{"entity":"ChatRow","col":"who","cel":"this.size() <= 24"}
+{"entity":"ChatRow","col":"initials","cel":"this.size() <= 2"}
+{"entity":"ChatRow","col":"body","cel":"this.size() <= 120"}
+{"entity":"ChatRow","col":"note","cel":"this.size() <= 48"}
+{"entity":"ChatRow","col":"when","cel":"this.size() <= 12"}
+{"entity":"ChatRow","col":"at","cel":"this.size() <= 32"}
+{"entity":"ChatRow","col":"state","cel":"this in ['done', 'uploading', 'error']"}
+{"entity":"ChatDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"QuizDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"QuizDemo","col":"step","cel":"this in ['one', 'two', 'three', 'done']"}
+{"entity":"QuizDemo","col":"a_shape","cel":"this.size() <= 32"}
+{"entity":"QuizDemo","col":"a_state","cel":"this.size() <= 32"}
+{"entity":"QuizDemo","col":"a_note","cel":"this.size() <= 80"}
+{"entity":"QuizDemo","col":"blocked","cel":"this in ['', 'disabled']"}
+{"entity":"QuizDemo","col":"sel_one_markup","cel":"this in ['true', 'false']"}
+{"entity":"QuizDemo","col":"sel_one_chart","cel":"this in ['true', 'false']"}
+{"entity":"QuizDemo","col":"sel_one_library","cel":"this in ['true', 'false']"}
+{"entity":"QuizDemo","col":"sel_two_row","cel":"this in ['true', 'false']"}
+{"entity":"QuizDemo","col":"sel_two_dom","cel":"this in ['true', 'false']"}
+{"entity":"QuizDemo","col":"sel_two_memory","cel":"this in ['true', 'false']"}
+{"entity":"CalendarDemo","col":"id","cel":"this.size() <= 64"}
+{"entity":"CalendarDemo","col":"state","cel":"this in ['browsing']"}
+{"entity":"CalendarDemo","col":"month","cel":"this.size() == 7"}
+{"entity":"CalendarDemo","col":"label","cel":"this.size() <= 24"}
+{"entity":"CalendarDemo","col":"value","cel":"this.size() <= 16"}
+{"entity":"CalendarDemo","col":"active","cel":"this.size() <= 16"}
+{"entity":"CalendarCell","col":"id","cel":"this.size() <= 16"}
+{"entity":"CalendarCell","col":"grid","cel":"this.size() == 7"}
+{"entity":"CalendarCell","col":"month","cel":"this.size() == 7"}
+{"entity":"CalendarCell","col":"week","cel":"this in ['w1', 'w2', 'w3', 'w4', 'w5', 'w6']"}
+{"entity":"CalendarCell","col":"dow","cel":"this in ['d0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6']"}
+{"entity":"CalendarCell","col":"pos","cel":"this >= 1 && this <= 42"}
+{"entity":"CalendarCell","col":"colpos","cel":"this >= 0 && this <= 65"}
+{"entity":"CalendarCell","col":"day","cel":"this.size() <= 2"}
+{"entity":"CalendarCell","col":"date","cel":"this.size() == 10"}

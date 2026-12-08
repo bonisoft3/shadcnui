@@ -1,0 +1,22 @@
+{
+  "path": "/slider",
+  "screen": "slider",
+  "nav": {
+    "label": "Slider",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/slider.html",
+    "css": "shell/screens/slider.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "Next.js",
+        "SvelteKit",
+        "Nuxt",
+        "Remix",
+        "Astro"
+      ],
+      "name": "choice",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

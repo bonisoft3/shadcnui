@@ -1,0 +1,105 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "none",
+      "defaulted": true,
+      "enum": [
+        "none",
+        "shipping",
+        "returns",
+        "support"
+      ],
+      "name": "open",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "exp_shipping",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "exp_returns",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "exp_support",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "shipping",
+      "defaulted": true,
+      "enum": [
+        "shipping",
+        "returns",
+        "support"
+      ],
+      "name": "caret",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "true",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_shipping",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_returns",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_support",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{"path":"shell/handlers/flip-of.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/has-nondigit.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/has-prefix.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/is-code.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/is-digits.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/is-key.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/is-printable.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/month-step.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/roll-up.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/starts-with.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/type-into.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/unless-answered.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/unless-typed.js","completion":"arrow","role":"handler"}

@@ -1,0 +1,23 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0,
+        "intMax": 100
+      },
+      "name": "done",
+      "type": "int32",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "path": "/select",
+  "screen": "select",
+  "nav": {
+    "label": "Select",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/select.html",
+    "css": "shell/screens/select.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark",
+    "validation-error",
+    "empty"
+  ]
+}

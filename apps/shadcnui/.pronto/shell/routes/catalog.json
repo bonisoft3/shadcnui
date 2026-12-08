@@ -1,0 +1,21 @@
+{
+  "path": "/",
+  "screen": "catalog",
+  "nav": {
+    "label": "Components"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/catalog.html",
+    "css": "shell/screens/catalog.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

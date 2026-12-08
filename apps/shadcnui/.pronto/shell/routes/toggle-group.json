@@ -1,0 +1,24 @@
+{
+  "path": "/toggle-group",
+  "screen": "toggle-group",
+  "nav": {
+    "label": "Toggle group",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [
+      "shell/handlers/is-key.js"
+    ],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/toggle-group.html",
+    "css": "shell/screens/toggle-group.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "path": "/calendar",
+  "screen": "calendar",
+  "nav": {
+    "label": "Calendar",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [
+      "shell/handlers/month-step.js"
+    ],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/calendar.html",
+    "css": "shell/screens/calendar.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

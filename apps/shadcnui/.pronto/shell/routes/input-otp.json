@@ -1,0 +1,26 @@
+{
+  "path": "/input-otp",
+  "screen": "input-otp",
+  "nav": {
+    "label": "Input OTP",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [
+      "shell/handlers/has-nondigit.js",
+      "shell/handlers/is-code.js",
+      "shell/handlers/is-digits.js"
+    ],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/input-otp.html",
+    "css": "shell/screens/input-otp.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

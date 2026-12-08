@@ -1,0 +1,24 @@
+{
+  "path": "/radio-group",
+  "screen": "radio-group",
+  "nav": {
+    "label": "Radio group",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [
+      "shell/handlers/is-key.js"
+    ],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/radio-group.html",
+    "css": "shell/screens/radio-group.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "path": "/atoms",
+  "screen": "atoms",
+  "nav": {
+    "label": "Empty · Spinner · Kbd · Typography",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/atoms.html",
+    "css": "shell/screens/atoms.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

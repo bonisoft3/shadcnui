@@ -1,0 +1,22 @@
+{
+  "path": "/primitives",
+  "screen": "primitives",
+  "nav": {
+    "label": "Primitives",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/primitives.html",
+    "css": "shell/screens/primitives.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

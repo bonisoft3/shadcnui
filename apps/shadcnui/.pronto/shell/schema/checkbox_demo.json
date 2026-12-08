@@ -1,0 +1,25 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "enum": [
+        "terms"
+      ],
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "checked",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

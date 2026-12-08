@@ -1,0 +1,47 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 24
+      },
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0
+      },
+      "name": "value",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 1,
+        "intMax": 24
+      },
+      "name": "pos",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0
+      },
+      "name": "nxt_value",
+      "type": "int32",
+      "required": true
+    }
+  ]
+}

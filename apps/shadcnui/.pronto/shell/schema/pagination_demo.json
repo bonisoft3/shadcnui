@@ -1,0 +1,105 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "p1",
+      "defaulted": true,
+      "enum": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "name": "page",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "page",
+      "defaulted": true,
+      "enum": [
+        "page",
+        "false"
+      ],
+      "name": "cur_p1",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "page",
+        "false"
+      ],
+      "name": "cur_p2",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "page",
+        "false"
+      ],
+      "name": "cur_p3",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "page",
+        "false"
+      ],
+      "name": "cur_p4",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "page",
+        "false"
+      ],
+      "name": "cur_p5",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "disabled",
+      "defaulted": true,
+      "enum": [
+        "",
+        "disabled"
+      ],
+      "name": "dis_prev",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "",
+      "defaulted": true,
+      "enum": [
+        "",
+        "disabled"
+      ],
+      "name": "dis_next",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "path": "/hover-card",
+  "screen": "hover-card",
+  "nav": {
+    "label": "Hover card",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/hover-card.html",
+    "css": "shell/screens/hover-card.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

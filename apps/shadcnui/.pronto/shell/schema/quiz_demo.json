@@ -1,0 +1,134 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "one",
+      "defaulted": true,
+      "enum": [
+        "one",
+        "two",
+        "three",
+        "done"
+      ],
+      "name": "step",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "a_shape",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "a_state",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 80
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "a_note",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "disabled",
+      "defaulted": true,
+      "enum": [
+        "",
+        "disabled"
+      ],
+      "name": "blocked",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "sel_one_markup",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "sel_one_chart",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "sel_one_library",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "sel_two_row",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "sel_two_dom",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "sel_two_memory",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

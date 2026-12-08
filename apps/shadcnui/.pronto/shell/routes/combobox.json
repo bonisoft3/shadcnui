@@ -1,0 +1,23 @@
+{
+  "path": "/combobox",
+  "screen": "combobox",
+  "nav": {
+    "label": "Combobox",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/combobox.html",
+    "css": "shell/screens/combobox.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark",
+    "validation-error"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "tabs",
+      "defaulted": true,
+      "enum": [
+        "tabs",
+        "accordion",
+        "toast"
+      ],
+      "name": "caret",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "true",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_tabs",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_accordion",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_toast",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "prefix",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{"path":"shell/screens/atoms.css","token":"--ring"}
+{"path":"shell/screens/chart.css","token":"--at"}
+{"path":"shell/screens/chart.css","token":"--to"}
+{"path":"shell/screens/checkbox.css","token":"--cb-box"}
+{"path":"shell/screens/input-otp.css","token":"--otp-box"}
+{"path":"shell/screens/input-otp.css","token":"--otp-size"}
+{"path":"shell/screens/input-otp.css","token":"--otp-pad"}
+{"path":"shell/screens/pagination.css","token":"--car-floor"}
+{"path":"shell/screens/radio-group.css","token":"--rg-indent"}
+{"path":"shell/screens/switch.css","token":"--switch-track-w"}
+{"path":"shell/screens/switch.css","token":"--switch-thumb"}
+{"path":"shell/screens/switch.css","token":"--switch-thumb-box"}
+{"path":"shell/screens/switch.css","token":"--switch-inset"}

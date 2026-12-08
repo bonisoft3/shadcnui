@@ -1,0 +1,22 @@
+{
+  "path": "/navigation",
+  "screen": "navigation",
+  "nav": {
+    "label": "Navigation",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/navigation.html",
+    "css": "shell/screens/navigation.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

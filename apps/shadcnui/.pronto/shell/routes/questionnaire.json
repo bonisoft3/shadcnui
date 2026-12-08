@@ -1,0 +1,25 @@
+{
+  "path": "/questionnaire",
+  "screen": "questionnaire",
+  "nav": {
+    "label": "Questionnaire",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [
+      "shell/handlers/unless-answered.js",
+      "shell/handlers/unless-typed.js"
+    ],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/questionnaire.html",
+    "css": "shell/screens/questionnaire.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

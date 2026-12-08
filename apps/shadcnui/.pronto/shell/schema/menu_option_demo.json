@@ -1,0 +1,79 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "chk_bookmarks",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "chk_urls",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "bookmarks",
+      "defaulted": true,
+      "enum": [
+        "bookmarks",
+        "urls"
+      ],
+      "name": "caret",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "true",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_bookmarks",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_urls",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "prefix",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

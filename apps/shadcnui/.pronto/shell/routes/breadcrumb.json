@@ -1,0 +1,22 @@
+{
+  "path": "/breadcrumb",
+  "screen": "breadcrumb",
+  "nav": {
+    "label": "Breadcrumb",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/breadcrumb.html",
+    "css": "shell/screens/breadcrumb.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "browsing",
+      "defaulted": true,
+      "enum": [
+        "browsing"
+      ],
+      "name": "state",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 7,
+        "sizeMax": 7
+      },
+      "default": "2026-09",
+      "defaulted": true,
+      "name": "month",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 24
+      },
+      "default": "September 2026",
+      "defaulted": true,
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "default": "2026-09-p15",
+      "defaulted": true,
+      "name": "value",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "default": "2026-09-p15",
+      "defaulted": true,
+      "name": "active",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "path": "/data-table",
+  "screen": "data-table",
+  "nav": {
+    "label": "Data",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/data-table.html",
+    "css": "shell/screens/data-table.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

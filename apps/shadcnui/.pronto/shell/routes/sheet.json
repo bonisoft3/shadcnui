@@ -1,0 +1,22 @@
+{
+  "path": "/sheet",
+  "screen": "sheet",
+  "nav": {
+    "label": "Sheet",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/sheet.html",
+    "css": "shell/screens/sheet.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

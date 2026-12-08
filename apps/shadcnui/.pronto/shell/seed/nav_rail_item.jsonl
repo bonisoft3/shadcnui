@@ -1,0 +1,5 @@
+{"id":"switch","label":"Switch","route":"switch","pos":1}
+{"id":"tabs","label":"Tabs","route":"tabs","pos":2}
+{"id":"menu","label":"Menu","route":"menu","pos":3}
+{"id":"navigation","label":"Navigation","route":"navigation","pos":4}
+{"id":"table","label":"Table","route":"table","pos":5}

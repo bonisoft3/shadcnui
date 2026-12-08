@@ -1,0 +1,25 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "closed",
+      "defaulted": true,
+      "enum": [
+        "closed",
+        "open"
+      ],
+      "name": "state",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

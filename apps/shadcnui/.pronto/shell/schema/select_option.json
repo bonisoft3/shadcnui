@@ -1,0 +1,15 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMin": 1,
+        "sizeMax": 24
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    }
+  ]
+}

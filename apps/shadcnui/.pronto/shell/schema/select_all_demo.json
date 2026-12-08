@@ -1,0 +1,69 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "enum": [
+        "all"
+      ],
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "live",
+      "defaulted": true,
+      "enum": [
+        "live"
+      ],
+      "name": "phase",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "mixed",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false",
+        "mixed"
+      ],
+      "name": "checked",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "true",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "inc_docs",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "true",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "inc_images",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "inc_archive",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

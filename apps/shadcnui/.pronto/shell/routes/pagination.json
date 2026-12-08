@@ -1,0 +1,22 @@
+{
+  "path": "/pagination",
+  "screen": "pagination",
+  "nav": {
+    "label": "Pagination",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/pagination.html",
+    "css": "shell/screens/pagination.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

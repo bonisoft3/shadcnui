@@ -1,0 +1,22 @@
+{
+  "path": "/chat",
+  "screen": "chat",
+  "nav": {
+    "label": "Message · Bubble · Marker · Attachment · Scroller",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/chat.html",
+    "css": "shell/screens/chat.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

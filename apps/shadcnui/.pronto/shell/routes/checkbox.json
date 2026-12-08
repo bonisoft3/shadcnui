@@ -1,0 +1,25 @@
+{
+  "path": "/checkbox",
+  "screen": "checkbox",
+  "nav": {
+    "label": "Checkbox",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [
+      "shell/handlers/flip-of.js",
+      "shell/handlers/roll-up.js"
+    ],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/checkbox.html",
+    "css": "shell/screens/checkbox.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

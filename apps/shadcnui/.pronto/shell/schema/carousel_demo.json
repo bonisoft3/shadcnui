@@ -1,0 +1,93 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "s1",
+      "defaulted": true,
+      "enum": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "name": "slide",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "true",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_s1",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_s2",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_s3",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_s4",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "disabled",
+      "defaulted": true,
+      "enum": [
+        "",
+        "disabled"
+      ],
+      "name": "dis_prev",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "",
+      "defaulted": true,
+      "enum": [
+        "",
+        "disabled"
+      ],
+      "name": "dis_next",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

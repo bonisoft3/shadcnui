@@ -1,0 +1,22 @@
+{
+  "path": "/switch",
+  "screen": "switch",
+  "nav": {
+    "label": "Switch",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/switch.html",
+    "css": "shell/screens/switch.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

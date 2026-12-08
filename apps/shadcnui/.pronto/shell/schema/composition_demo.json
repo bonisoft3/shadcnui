@@ -1,0 +1,44 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "live",
+      "defaulted": true,
+      "enum": [
+        "live"
+      ],
+      "name": "phase",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "query",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "default": "nothing yet",
+      "defaulted": true,
+      "name": "last",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

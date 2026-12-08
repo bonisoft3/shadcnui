@@ -1,0 +1,6 @@
+{"id":"jan","label":"January","value":186,"pos":1,"nxt_value":305,"nxt_pos":2}
+{"id":"feb","label":"February","value":305,"pos":2,"nxt_value":237,"nxt_pos":3}
+{"id":"mar","label":"March","value":237,"pos":3,"nxt_value":173,"nxt_pos":4}
+{"id":"apr","label":"April","value":173,"pos":4,"nxt_value":209,"nxt_pos":5}
+{"id":"may","label":"May","value":209,"pos":5,"nxt_value":264,"nxt_pos":6}
+{"id":"jun","label":"June","value":264,"pos":6,"nxt_value":264,"nxt_pos":6}

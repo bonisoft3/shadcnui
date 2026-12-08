@@ -1,0 +1,22 @@
+{
+  "path": "/chart",
+  "screen": "chart",
+  "nav": {
+    "label": "Chart",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/chart.html",
+    "css": "shell/screens/chart.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

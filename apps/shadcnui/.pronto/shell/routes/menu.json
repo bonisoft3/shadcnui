@@ -1,0 +1,28 @@
+{
+  "path": "/menu",
+  "screen": "menu",
+  "nav": {
+    "label": "Menu",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [
+      "shell/handlers/has-prefix.js",
+      "shell/handlers/is-key.js",
+      "shell/handlers/is-printable.js",
+      "shell/handlers/starts-with.js",
+      "shell/handlers/type-into.js"
+    ],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/menu.html",
+    "css": "shell/screens/menu.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

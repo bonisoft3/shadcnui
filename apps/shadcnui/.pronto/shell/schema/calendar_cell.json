@@ -1,0 +1,94 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 16
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 7,
+        "sizeMax": 7
+      },
+      "name": "grid",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 7,
+        "sizeMax": 7
+      },
+      "name": "month",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5",
+        "w6"
+      ],
+      "name": "week",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "d0",
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "name": "dow",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 1,
+        "intMax": 42
+      },
+      "name": "pos",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0,
+        "intMax": 65
+      },
+      "name": "colpos",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 2
+      },
+      "name": "day",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 10,
+        "sizeMax": 10
+      },
+      "name": "date",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

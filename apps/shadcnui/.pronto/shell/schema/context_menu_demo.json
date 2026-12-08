@@ -1,0 +1,102 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "open",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0,
+        "intMax": 1000
+      },
+      "default": 0,
+      "defaulted": true,
+      "name": "x",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0,
+        "intMax": 1000
+      },
+      "default": 0,
+      "defaulted": true,
+      "name": "y",
+      "type": "int32",
+      "required": true
+    },
+    {
+      "default": "popover",
+      "defaulted": true,
+      "enum": [
+        "popover",
+        "sheet",
+        "overlays"
+      ],
+      "name": "caret",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "true",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_popover",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_sheet",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_overlays",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "prefix",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "path": "/picker",
+  "screen": "picker",
+  "nav": {
+    "label": "Picker",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/picker.html",
+    "css": "shell/screens/picker.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

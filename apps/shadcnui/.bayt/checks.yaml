@@ -48,7 +48,7 @@ say:
             where github:bonisoft3/omnishell | str trim)
       caddy:
         cmds:
-        - do: "with-env {ELECTRIC_SECRET: lint, ORIGIN: lint} { mise exec -- caddy adapt --config docker/Caddyfile --adapter caddyfile out> (if $nu.os-info.name == \"windows\" { \"NUL\" } else { \"/dev/null\" }) }"
+        - do: "with-env {ELECTRIC_SECRET: lint, ORIGIN: lint} { mise exec -- caddy adapt --config .pronto/docker/Caddyfile --adapter caddyfile out> (if $nu.os-info.name == \"windows\" { \"NUL\" } else { \"/dev/null\" }) }"
       handlers:
         cmds:
         - do: use tools.nu [run-mise]; run-mise exec -- omnishell check handlers .
@@ -87,7 +87,9 @@ say:
             str trim); run-mise exec -- deno run -A --config ($pronto | path join bundle
             deno.json) ($pronto | path join bundle bundle.ts) . --omnishell (run-mise where
             github:bonisoft3/omnishell | str trim) --mecha (run-mise where github:bonisoft3/mecha
-            | str trim) --out dist/browser --base ($env.SAY_RELEASE_ARGS_BASE? | default "")
+            | str trim) --out dist/browser ...(if ('SAY_RELEASE_ARGS_DEPLOYMENT' in $env) {
+            ['--deployment' $env.SAY_RELEASE_ARGS_DEPLOYMENT] } else { [] }) --base
+            ($env.SAY_RELEASE_ARGS_BASE? | default "")
         - do: >-
             if ($env.SAY_RELEASE_ARGS_SNAPSHOT? | default "") in ["" "false" "0"] { release
             --skip=validate --clean } else { release --snapshot --skip=validate --clean }
@@ -103,7 +105,9 @@ say:
             trim); run-mise exec -- deno run -A --config ($pronto | path join bundle
             deno.json) ($pronto | path join bundle bundle.ts) . --omnishell (run-mise where
             github:bonisoft3/omnishell | str trim) --mecha (run-mise where github:bonisoft3/mecha | str
-            trim) --out dist/browser --base ($env.SAY_RELEASE_ARGS_BASE? | default "")
+            trim) --out dist/browser ...(if ('SAY_RELEASE_ARGS_DEPLOYMENT' in $env) {
+            ['--deployment' $env.SAY_RELEASE_ARGS_DEPLOYMENT] } else { [] }) --base
+            ($env.SAY_RELEASE_ARGS_BASE? | default "")
         - do: >-
             load-env {"PRONTO_DEPLOYMENT":"pages","SAY_RELEASE_ARGS_NAME":"shadcnui"}; if
             ($env.SAY_RELEASE_ARGS_SNAPSHOT? | default "") in ["" "false" "0"] { release
@@ -113,7 +117,7 @@ say:
         priority: -1
         stop: true
   self:
-    version: v0.50.0
+    version: v0.51.1
   doctor:
     do: >-
       use tools.nu [run-mise]; run-mise exec -- cue version; run-mise exec -- deno

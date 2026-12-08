@@ -1,0 +1,22 @@
+{
+  "path": "/resizable",
+  "screen": "resizable",
+  "nav": {
+    "label": "Resizable",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/resizable.html",
+    "css": "shell/screens/resizable.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

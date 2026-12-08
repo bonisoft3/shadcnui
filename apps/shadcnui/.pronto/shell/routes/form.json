@@ -1,0 +1,25 @@
+{
+  "path": "/form",
+  "screen": "form",
+  "nav": {
+    "label": "Form",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/form.html",
+    "css": "shell/screens/form.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark",
+    "validation-error",
+    "success",
+    "empty"
+  ]
+}

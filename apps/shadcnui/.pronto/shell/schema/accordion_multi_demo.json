@@ -1,0 +1,27 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "enum": [
+        "shipping",
+        "returns",
+        "support"
+      ],
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "open",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

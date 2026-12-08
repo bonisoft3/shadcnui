@@ -1,0 +1,22 @@
+{
+  "path": "/popover",
+  "screen": "popover",
+  "nav": {
+    "label": "Popover",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/popover.html",
+    "css": "shell/screens/popover.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

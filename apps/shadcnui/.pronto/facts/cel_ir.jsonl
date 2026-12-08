@@ -1,0 +1,63 @@
+{"cel":"this == 'sizing'"}
+{"cel":"this == 'typing'"}
+{"cel":"this >= 0"}
+{"cel":"this >= 0 && this <= 100"}
+{"cel":"this >= 0 && this <= 1000"}
+{"cel":"this >= 0 && this <= 65"}
+{"cel":"this >= 1"}
+{"cel":"this >= 1 && this <= 24"}
+{"cel":"this >= 1 && this <= 42"}
+{"cel":"this >= 1 && this <= 99"}
+{"cel":"this >= 15 && this <= 85"}
+{"cel":"this in ['', 'disabled']"}
+{"cel":"this in ['0', '-1']"}
+{"cel":"this in ['Next.js', 'SvelteKit', 'Nuxt', 'Remix', 'Astro']"}
+{"cel":"this in ['Paid', 'Pending', 'Unpaid']"}
+{"cel":"this in ['account', 'password']"}
+{"cel":"this in ['all']"}
+{"cel":"this in ['andy', 'benoit', 'luis']"}
+{"cel":"this in ['apple', 'banana', 'cherry']"}
+{"cel":"this in ['ascending', 'descending', 'none']"}
+{"cel":"this in ['bookmarks', 'urls']"}
+{"cel":"this in ['browsing']"}
+{"cel":"this in ['closed', 'open']"}
+{"cel":"this in ['d0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6']"}
+{"cel":"this in ['done', 'uploading', 'error']"}
+{"cel":"this in ['id_asc', 'id_desc', 'amount_asc', 'amount_desc']"}
+{"cel":"this in ['left', 'center', 'right']"}
+{"cel":"this in ['live']"}
+{"cel":"this in ['message', 'marker', 'file']"}
+{"cel":"this in ['none', 'shipping', 'returns', 'support']"}
+{"cel":"this in ['one', 'two', 'three', 'done']"}
+{"cel":"this in ['p1', 'p2', 'p3', 'p4', 'p5']"}
+{"cel":"this in ['page', 'false']"}
+{"cel":"this in ['pending', 'typing']"}
+{"cel":"this in ['popover', 'sheet', 'overlays']"}
+{"cel":"this in ['s1', 's2', 's3', 's4']"}
+{"cel":"this in ['shipping', 'returns', 'support']"}
+{"cel":"this in ['starter', 'pro', 'team']"}
+{"cel":"this in ['switch', 'checkbox', 'radio_group', 'andy', 'benoit', 'luis']"}
+{"cel":"this in ['tabs', 'accordion', 'toast']"}
+{"cel":"this in ['terms']"}
+{"cel":"this in ['true', 'false', 'mixed']"}
+{"cel":"this in ['true', 'false']"}
+{"cel":"this in ['typing', 'complete', 'verified']"}
+{"cel":"this in ['view', 'go']"}
+{"cel":"this in ['w1', 'w2', 'w3', 'w4', 'w5', 'w6']"}
+{"cel":"this in ['you', 'them', 'none']"}
+{"cel":"this.matches('^[a-z-]{1,32}$')"}
+{"cel":"this.matches('^[a-z][a-z0-9_]{2,23}$')"}
+{"cel":"this.size() <= 12"}
+{"cel":"this.size() <= 120"}
+{"cel":"this.size() <= 16"}
+{"cel":"this.size() <= 2"}
+{"cel":"this.size() <= 24"}
+{"cel":"this.size() <= 240"}
+{"cel":"this.size() <= 32"}
+{"cel":"this.size() <= 48"}
+{"cel":"this.size() <= 6"}
+{"cel":"this.size() <= 64"}
+{"cel":"this.size() <= 80"}
+{"cel":"this.size() == 10"}
+{"cel":"this.size() == 7"}
+{"cel":"this.size() >= 1 && this.size() <= 24"}

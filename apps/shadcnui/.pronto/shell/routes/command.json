@@ -1,0 +1,22 @@
+{
+  "path": "/command",
+  "screen": "command",
+  "nav": {
+    "label": "Command",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/command.html",
+    "css": "shell/screens/command.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

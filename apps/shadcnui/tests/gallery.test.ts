@@ -16,9 +16,11 @@ import {
   writes,
 } from "../../../plugins/omnishell/test/screen-harness.ts";
 import { parseFilter } from "../../../plugins/omnishell/interpreter/fragment.js";
+import { loadShell } from "../../../plugins/omnishell/load-shell.ts";
 
 const APP = new URL("../", import.meta.url);
 const read = (rel: string) => Deno.readTextFile(new URL(`../${rel}`, import.meta.url));
+const readShell = () => loadShell(APP, { inlineSeed: false });
 
 // No machine in this gallery is random, so the value only has to be fixed.
 const SEED = 20260901;
@@ -442,8 +444,8 @@ Deno.test({
       m.store.calls.length === 0,
       `nothing on the screen reaches the store, got ${m.store.calls.map((c) => `${c.op} ${c.table}`).join(", ")}`,
     );
-    const shell = await read("shell/shell.yaml");
-    assert(/screen: overlays[\s\S]{0,200}handlers: \[\]/.test(shell), "the emitted route lists no handler module");
+    const shell = await readShell() as { routes: { screen: string; files: { handlers: string[] } }[] };
+    assert(shell.routes.find((r) => r.screen === "overlays")?.files.handlers.length === 0, "the emitted route lists no handler module");
     assert(
       m.all("omnishell--dialog").length > 0 && m.all("omnishell--tooltip").length > 0,
       "both component tags survive as inert wrappers",
@@ -530,11 +532,8 @@ Deno.test({
     await m.settle();
     assert(m.all("[data-live]").length === 0, "no region: these three hold no state");
     assert(m.all("[data-machine]").length === 0, "no machine: there is nothing to be in a state about");
-    const shell = await read("shell/shell.yaml");
-    assert(
-      /screen: primitives[\s\S]{0,200}handlers: \[\]/.test(shell),
-      "the emitted route lists no handler module",
-    );
+    const shell = await readShell() as { routes: { screen: string; files: { handlers: string[] } }[] };
+    assert(shell.routes.find((r) => r.screen === "primitives")?.files.handlers.length === 0, "the emitted route lists no handler module");
     // The one affordance on the screen is a link: a gallery entry rendering a
     // control that does nothing fails the catalog's own rule.
     assert(m.all("button").length === 0, "no dead control anywhere on the stage");
@@ -2037,8 +2036,8 @@ Deno.test({
     }
     assert(!/data-on-[a-z]|data-handler/.test(html), "the markup binds no Jessie");
     assert(bcTouched(m).length === 0, `nothing on the screen reaches the store, got ${bcTouched(m).join(", ")}`);
-    const shell = await read("shell/shell.yaml");
-    assert(/screen: breadcrumb[\s\S]{0,200}handlers: \[\]/.test(shell), "the emitted route lists no handler module");
+    const shell = await readShell() as { routes: { screen: string; files: { handlers: string[] } }[] };
+    assert(shell.routes.find((r) => r.screen === "breadcrumb")?.files.handlers.length === 0, "the emitted route lists no handler module");
     // The count the screen prints: `from` resolves to the nearest ancestor
     // carrying an id, and nothing here fires, so nothing needs one.
     assert(m.all("[id]").length === 0, "not one element on the screen carries a DOM id");
@@ -2057,7 +2056,7 @@ Deno.test({
   async fn() {
     const m = await screen("breadcrumb");
     await m.settle();
-    const routes = [...(await read("shell/shell.yaml")).matchAll(/^\s*-?\s*path: (\S+)/gm)].map((r) => r[1]);
+    const routes = (await readShell() as { routes: { path: string }[] }).routes.map((r) => r.path);
     const hrefs = m.all(".breadcrumb-link").map((a) => a.getAttribute("href"));
     assert(hrefs.length > 0, "the trail has ancestors");
     for (const href of hrefs) {
@@ -2351,8 +2350,8 @@ Deno.test({
     }
     assert(!/data-on-[a-z]|data-handler/.test(html), "the markup binds no Jessie");
     assert(shTouched(m).length === 0, `nothing on the screen reaches the store, got ${shTouched(m).join(", ")}`);
-    const shell = await read("shell/shell.yaml");
-    assert(/screen: sheet[\s\S]{0,200}handlers: \[\]/.test(shell), "the emitted route lists no handler module");
+    const shell = await readShell() as { routes: { screen: string; files: { handlers: string[] } }[] };
+    assert(shell.routes.find((r) => r.screen === "sheet")?.files.handlers.length === 0, "the emitted route lists no handler module");
     await m.stop();
   },
 });
@@ -2450,7 +2449,7 @@ Deno.test({
     // Every plain item is an anchor at a route this app serves: a menu item
     // invokes a command, and a navigation is the only command with no module
     // behind it.
-    const routes = [...(await read("shell/shell.yaml")).matchAll(/^\s*-?\s*path: (\S+)/gm)].map((x) => x[1]);
+    const routes = (await readShell() as { routes: { path: string }[] }).routes.map((x) => x.path);
     const links = menuAll(m, '[role="menuitem"]').filter((el) => el.tagName === "A");
     assert(links.length === 9, `nine plain items across the three containers, got ${links.length}`);
     for (const a of links) {
@@ -2969,8 +2968,8 @@ Deno.test({
     }
     assert(!/data-machine/.test(html), "the screen runs no machine — the writes are the two forms'");
     assert(!/data-on-[a-z]|data-handler/.test(html), "the markup binds no Jessie");
-    const shell = await read("shell/shell.yaml");
-    assert(/screen: form[\s\S]{0,200}handlers: \[\]/.test(shell), "the emitted route lists no handler module");
+    const shell = await readShell() as { routes: { screen: string; files: { handlers: string[] } }[] };
+    assert(shell.routes.find((r) => r.screen === "form")?.files.handlers.length === 0, "the emitted route lists no handler module");
     await m.stop();
   },
 });
@@ -3773,8 +3772,8 @@ Deno.test({
     // Every href on the screen, the prose's included, resolves to a route the
     // app actually serves — the menu screen's check, over a screen whose whole
     // subject is navigation.
-    const shell = await read("shell/shell.yaml");
-    const paths = new Set([...shell.matchAll(/path: (\S+)/g)].map((mm) => mm[1]));
+    const shell = await readShell() as { routes: { path: string }[] };
+    const paths = new Set(shell.routes.map((r) => r.path));
     const dead = m.all("a[href]")
       .map((a) => a.getAttribute("href")!)
       .filter((h) => h.startsWith("/"))
@@ -4062,8 +4061,8 @@ Deno.test({
       m.store.calls.length === 0,
       `nothing on the screen reaches the store, got ${m.store.calls.map((c) => `${c.op} ${c.table}`).join(", ")}`,
     );
-    const shell = await read("shell/shell.yaml");
-    assert(/screen: popover[\s\S]{0,200}handlers: \[\]/.test(shell), "the emitted route lists no handler module");
+    const shell = await readShell() as { routes: { screen: string; files: { handlers: string[] } }[] };
+    assert(shell.routes.find((r) => r.screen === "popover")?.files.handlers.length === 0, "the emitted route lists no handler module");
     assert(m.all("omnishell--popover").length === 7, "seven instances of one tag");
     await m.stop();
   },
@@ -4119,7 +4118,7 @@ const stBinaryChart = (machine: { field: string }, trigger?: string) => {
 type Arrowish = { target: string; assign: Record<string, string>; guard?: unknown };
 
 const stDefaults = async (table: string): Promise<Row> => {
-  const shell = JSON.parse(await read("shell/shell.json")) as { schema: Schema };
+  const shell = await readShell() as { schema: Schema };
   return Object.fromEntries(
     shell.schema[table].fields.filter((field) => Object.hasOwn(field, "default"))
       .map((field) => [field.name, field.default]),
@@ -4183,26 +4182,21 @@ Deno.test({
     assert(screens >= 9, `every emitted screen is covered, saw ${screens}`);
     // The route list is the other half: a screen with clean markup could still
     // be handed a module by its route.
-    const shell = await read("shell/shell.yaml");
-    const routes = [...shell.matchAll(/screen: (\S+)/g)].map((m) => m[1]);
-    assert(routes.length >= 9, `every emitted route is covered, saw ${routes.length}`);
+    const shell = await readShell() as { routes: { screen: string; files: { handlers?: string[] } }[] };
+    assert(shell.routes.length >= 9, `every emitted route is covered, saw ${shell.routes.length}`);
     // A module may exist, but only as a leaf a chart names: the screen that
     // lists one must carry its basename inside a data-machine. That is what
     // keeps behaviour data even where a value has to be computed.
-    for (const name of routes) {
-      // An empty list emits inline and a populated one as a block, so the
-      // space after the colon is the flow form's and not the key's.
-      const block = new RegExp(`screen: ${name}\\b[\\s\\S]{0,400}?handlers:( \\[\\]| \\[[\\s\\S]*?\\]|\\n(?: *- \\S+\\n)+)`)
-        .exec(shell);
-      assert(block !== null, `the ${name} route declares a handler list`);
-      const mods = [...block![1].matchAll(/([\w.-]+\.js)/g)].map((m) => m[1]);
+    for (const route of shell.routes) {
+      assert(Array.isArray(route.files?.handlers), `the ${route.screen} route declares a handler list`);
+      const mods = (route.files.handlers ?? []).map((h) => /([\w.-]+\.js)$/.exec(h)?.[1]).filter((m): m is string => m !== undefined);
       if (mods.length === 0) continue;
-      const html = await read(`shell/screens/${name}.html`);
+      const html = await read(`shell/screens/${route.screen}.html`);
       const charts = [...html.matchAll(/data-machine='([^']*)'/g)].map((m) => m[1]).join(" ");
       for (const mod of mods) {
         assert(
           charts.includes(mod.replace(/\.js$/, "")),
-          `the ${name} route lists ${mod}, which no chart on that screen names`,
+          `the ${route.screen} route lists ${mod}, which no chart on that screen names`,
         );
       }
     }
@@ -4229,17 +4223,17 @@ Deno.test({
   sanitizeOps: false,
   sanitizeResources: false,
   async fn() {
-    const shell = await read("shell/shell.yaml");
+    const shell = await readShell() as { routes: { path: string; nav?: { strip?: boolean }; files: { html: string } }[] };
     // One route on the strip means the terminal draws none (shell.js filters
     // on nav.strip and only builds a <nav> above one route), so the link each
     // screen carries is the whole of the way back — decision-28.
-    const routes = [...shell.matchAll(/^  - path: (\S+)\n(?:(?!^  - path:)[\s\S])*/gm)];
-    const strip = routes.filter((r) => !/\n      strip: false\n/.test(r[0])).map((r) => r[1]);
+    const routes = shell.routes;
+    const strip = routes.filter((r) => r.nav?.strip !== false).map((r) => r.path);
     assert(
       JSON.stringify(strip) === JSON.stringify(["/"]),
       `the catalog alone is on the strip, got ${JSON.stringify(strip)}`,
     );
-    const htmls = [...shell.matchAll(/^      html: (shell\/screens\/\S+)$/gm)].map((m) => m[1]);
+    const htmls = routes.map((r) => r.files.html);
     assert(htmls.length === routes.length, "every route names its emitted markup");
     for (const rel of htmls) {
       if (rel.endsWith("/catalog.html")) continue;
@@ -4271,8 +4265,8 @@ Deno.test({
       /"type": "event"/.test(html) && /"field": "value"/.test(html),
       "and prints the chart it declines, in the leaf grammar the terminal executes",
     );
-    const shell = await read("shell/shell.yaml");
-    assert(/screen: combobox[\s\S]{0,200}handlers: \[\]/.test(shell), "the emitted route lists no handler module");
+    const shell = await readShell() as { routes: { screen: string; files: { handlers: string[] } }[] };
+    assert(shell.routes.find((r) => r.screen === "combobox")?.files.handlers.length === 0, "the emitted route lists no handler module");
   },
 });
 
@@ -4386,8 +4380,8 @@ Deno.test({
       /<option value="" disabled selected>/.test(html),
       "the prompt is disabled, which is why no `required` is emitted on the select",
     );
-    const shell = await read("shell/shell.yaml");
-    assert(/screen: select[\s\S]{0,200}handlers: \[\]/.test(shell), "the emitted route lists no handler module");
+    const shell = await readShell() as { routes: { screen: string; files: { handlers: string[] } }[] };
+    assert(shell.routes.find((r) => r.screen === "select")?.files.handlers.length === 0, "the emitted route lists no handler module");
   },
 });
 
@@ -4941,12 +4935,12 @@ Deno.test({
       charts.every((c) => c.includes('"type":"month-step"')),
       "every chart on the screen names the module the route lists",
     );
-    const shell = await read("shell/shell.yaml");
-    const block = /screen: calendar\b[\s\S]{0,400}?handlers:\n((?: *- \S+\n)+)/.exec(shell);
-    assert(block !== null, "the route declares its handler list");
+    const shell = await readShell() as { routes: { screen: string; files: { handlers: string[] } }[] };
+    const handlers = shell.routes.find((r) => r.screen === "calendar")?.files.handlers;
+    assert(handlers !== undefined, "the route declares its handler list");
     assert(
-      block![1].trim() === "- shell/handlers/month-step.js",
-      `one module on the route, got ${JSON.stringify(block![1])}`,
+      JSON.stringify(handlers) === JSON.stringify(["shell/handlers/month-step.js"]),
+      `one module on the route, got ${JSON.stringify(handlers)}`,
     );
   },
 });
@@ -5438,8 +5432,8 @@ Deno.test({
       m.store.calls.length === 0,
       `nothing reaches the store, got ${m.store.calls.map((c) => `${c.op} ${c.table}`).join(", ")}`,
     );
-    const shell = await read("shell/shell.yaml");
-    assert(/screen: atoms[\s\S]{0,200}handlers: \[\]/.test(shell), "the emitted route lists no handler module");
+    const shell = await readShell() as { routes: { screen: string; files: { handlers: string[] } }[] };
+    assert(shell.routes.find((r) => r.screen === "atoms")?.files.handlers.length === 0, "the emitted route lists no handler module");
 
     // The dark twin by construction rather than by review: a colour this
     // stylesheet declared would be one the appearance switch cannot reach.
@@ -5739,7 +5733,7 @@ Deno.test({
     // and a card pointing at a route that is gone is a dead end. Both are
     // invisible to every other test here, because each of those mounts the
     // screen it is about by name.
-    const routes = [...(await read("shell/shell.yaml")).matchAll(/^  - path: (\S+)/gm)].map((r) => r[1]);
+    const routes = (await readShell() as { routes: { path: string }[] }).routes.map((r) => r.path);
     const links = m.all(".entry").map((a) => a.getAttribute("href") ?? "");
     assert(routes.length > 1, `the program declares routes, got ${routes.length}`);
     assert(

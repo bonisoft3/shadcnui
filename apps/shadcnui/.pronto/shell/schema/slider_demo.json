@@ -1,0 +1,35 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "live",
+      "defaulted": true,
+      "enum": [
+        "live"
+      ],
+      "name": "phase",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 0,
+        "intMax": 100
+      },
+      "default": 50,
+      "defaulted": true,
+      "name": "volume",
+      "type": "int32",
+      "required": true
+    }
+  ]
+}

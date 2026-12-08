@@ -1,0 +1,39 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "regex": "^[a-z-]{1,32}$"
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "regex": "^[a-z-]{1,32}$"
+      },
+      "name": "route",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 1,
+        "intMax": 99
+      },
+      "name": "pos",
+      "type": "int32",
+      "required": true
+    }
+  ]
+}

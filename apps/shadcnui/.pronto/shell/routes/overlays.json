@@ -1,0 +1,22 @@
+{
+  "path": "/overlays",
+  "screen": "overlays",
+  "nav": {
+    "label": "Overlays",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/overlays.html",
+    "css": "shell/screens/overlays.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

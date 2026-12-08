@@ -1,0 +1,24 @@
+{
+  "path": "/table",
+  "screen": "table",
+  "nav": {
+    "label": "Table",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/table.html",
+    "css": "shell/screens/table.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark",
+    "empty",
+    "validation-error"
+  ]
+}

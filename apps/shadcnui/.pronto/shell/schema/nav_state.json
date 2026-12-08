@@ -1,0 +1,22 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "regex": "^[a-z-]{1,32}$"
+      },
+      "name": "current",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

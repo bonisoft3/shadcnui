@@ -1,0 +1,35 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "sizing",
+      "defaulted": true,
+      "enum": [
+        "sizing"
+      ],
+      "name": "state",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "intMin": 15,
+        "intMax": 85
+      },
+      "default": 50,
+      "defaulted": true,
+      "name": "split",
+      "type": "int32",
+      "required": true
+    }
+  ]
+}

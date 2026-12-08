@@ -1,0 +1,35 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "pending",
+      "defaulted": true,
+      "enum": [
+        "pending",
+        "typing"
+      ],
+      "name": "state",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 48
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "query",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

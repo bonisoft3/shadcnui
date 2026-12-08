@@ -1,0 +1,30 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "regex": "^[a-z][a-z0-9_]{2,23}$"
+      },
+      "name": "handle",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 240
+      },
+      "name": "bio",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

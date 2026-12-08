@@ -1,0 +1,1387 @@
+{
+  "name": "caddy",
+  "project": "shadcnui",
+  "dir": ".",
+  "srcs": {
+    "globs": [
+      ".pronto/docker/Caddyfile"
+    ],
+    "defaultGlobs": null,
+    "exclude": [],
+    "defaultExclude": null
+  },
+  "outs": {
+    "globs": [],
+    "exclude": []
+  },
+  "state": {
+    "globs": []
+  },
+  "visibility": "internal",
+  "activate": "",
+  "cmd": {
+    "builtin": null
+  },
+  "env": {},
+  "deps": [
+    ":served:outs"
+  ],
+  "dockerfile": {
+    "from": {
+      "name": "caddy:2.11.7-alpine@sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f"
+    },
+    "preamble": [],
+    "defaultPreamble": null,
+    "add": [],
+    "mounts": [],
+    "secrets": {},
+    "extra_hosts": [],
+    "epilogue": [],
+    "copy": [
+      {
+        "from": null,
+        "srcs": [
+          ".pronto/docker/Caddyfile"
+        ],
+        "dst": "/etc/caddy/Caddyfile",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      },
+      {
+        "from": null,
+        "srcs": [
+          ".cert[s]"
+        ],
+        "dst": "/certs/",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      },
+      {
+        "from": {
+          "ref": ":served",
+          "name": "shadcnui-served"
+        },
+        "srcs": [
+          "/served/omnishell/"
+        ],
+        "dst": "/omnishell/",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      },
+      {
+        "from": {
+          "ref": ":served",
+          "name": "shadcnui-served"
+        },
+        "srcs": [
+          "/served/"
+        ],
+        "dst": "/srv/",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      },
+      {
+        "from": {
+          "ref": ":served",
+          "name": "shadcnui-served"
+        },
+        "srcs": [
+          "/served.scripts"
+        ],
+        "dst": "/etc/caddy/release-scripts",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      }
+    ],
+    "defaultCopy": {
+      "http200-curl": {
+        "from": {
+          "name": "bonitao/lazybox:0.8.7@sha256:8d791aa3c9b6ee912aac18af698703a899dc007d677fa193489959c55c592bf4"
+        },
+        "name": "http200-curl",
+        "srcs": [
+          "/lazybox/libexec/static-curl"
+        ],
+        "dst": "/usr/local/lib/bayt/http200/curl",
+        "chmod": "755",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      },
+      "http200-ca": {
+        "from": {
+          "name": "bonitao/lazybox:0.8.7@sha256:8d791aa3c9b6ee912aac18af698703a899dc007d677fa193489959c55c592bf4"
+        },
+        "name": "http200-ca",
+        "srcs": [
+          "/lazybox/share/ca-certificates/ca-certificates.crt"
+        ],
+        "dst": "/usr/local/lib/bayt/http200/ca.pem",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      },
+      "http200-shell": {
+        "from": {
+          "name": "busybox:musl@sha256:03db190ed4c1ceb1c55d179a0940e2d71d42130636a780272629735893292223"
+        },
+        "name": "http200-shell",
+        "srcs": [
+          "/bin/busybox"
+        ],
+        "dst": "/usr/local/lib/bayt/http200/busybox",
+        "chmod": "755",
+        "link": true,
+        "parents": false,
+        "exclude": []
+      }
+    },
+    "healthcheck": {
+      "test": [
+        "CMD",
+        "/usr/local/lib/bayt/http200/busybox",
+        "sh",
+        "-ec",
+        "export CURL_CA_BUNDLE=\"${SSL_CERT_FILE:-/usr/local/lib/bayt/http200/ca.pem}\"; status=$(\"$@\"); [ \"$status\" = 200 ] || { printf 'HTTP status %s, expected 200\\n' \"$status\" >&2; exit 1; }",
+        "http200",
+        "/usr/local/lib/bayt/http200/curl",
+        "--disable",
+        "--silent",
+        "--show-error",
+        "--head",
+        "--request",
+        "GET",
+        "--location",
+        "--max-redirs",
+        "9",
+        "--max-time",
+        "5",
+        "--proto",
+        "=http,https",
+        "--proto-redir",
+        "=http,https",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "http://127.0.0.1:8080/health"
+      ],
+      "interval": "5s",
+      "timeout": "5s",
+      "retries": 30,
+      "start_period": "10s"
+    },
+    "expose": [],
+    "entrypoint": null,
+    "incremental": false,
+    "cmd": null
+  },
+  "compose": {
+    "up": false,
+    "manual": false,
+    "build": {
+      "additional_contexts": {
+        "root": ".."
+      },
+      "secrets": [],
+      "args": {}
+    },
+    "environment": {
+      "ORIGIN": "${ORIGIN:-https://localhost:${CADDY_TLS_HOST_PORT}}",
+      "ELECTRIC_SECRET": "${ELECTRIC_SECRET:-dev-electric-secret}"
+    },
+    "ports": [],
+    "volumes": [],
+    "depends_on": {},
+    "networks": {
+      "default": {
+        "aliases": [
+          "caddy"
+        ]
+      }
+    },
+    "healthcheck": {
+      "test": [
+        "CMD",
+        "/usr/local/lib/bayt/http200/busybox",
+        "sh",
+        "-ec",
+        "export CURL_CA_BUNDLE=\"$${SSL_CERT_FILE:-/usr/local/lib/bayt/http200/ca.pem}\"; status=$$(\"$$@\"); [ \"$$status\" = 200 ] || { printf 'HTTP status %s, expected 200\\n' \"$$status\" >&2; exit 1; }",
+        "http200",
+        "/usr/local/lib/bayt/http200/curl",
+        "--disable",
+        "--silent",
+        "--show-error",
+        "--head",
+        "--request",
+        "GET",
+        "--location",
+        "--max-redirs",
+        "9",
+        "--max-time",
+        "5",
+        "--proto",
+        "=http,https",
+        "--proto-redir",
+        "=http,https",
+        "--output",
+        "/dev/null",
+        "--write-out",
+        "%{http_code}",
+        "http://127.0.0.1:8080/health"
+      ],
+      "interval": "5s",
+      "timeout": "5s",
+      "retries": 30,
+      "start_period": "10s",
+      "start_interval": "500ms"
+    },
+    "develop": {
+      "watch": [
+        {
+          "action": "sync+restart",
+          "path": "../.pronto/docker/Caddyfile",
+          "target": "/etc/caddy/Caddyfile"
+        },
+        {
+          "action": "sync+restart",
+          "path": "../.certs",
+          "target": "/certs"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/index.html",
+          "target": "/srv/shell/index.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/shell.css",
+          "target": "/srv/shell/shell.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/boot.js",
+          "target": "/srv/shell/boot.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../offline-first-sw.js",
+          "target": "/srv/offline-first-sw.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/index.json",
+          "target": "/srv/.pronto/shell/index.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/accordion_multi_demo.json",
+          "target": "/srv/.pronto/shell/schema/accordion_multi_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/accordion_single_demo.json",
+          "target": "/srv/.pronto/shell/schema/accordion_single_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/calendar_cell.json",
+          "target": "/srv/.pronto/shell/schema/calendar_cell.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/calendar_demo.json",
+          "target": "/srv/.pronto/shell/schema/calendar_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/carousel_demo.json",
+          "target": "/srv/.pronto/shell/schema/carousel_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/chart_cursor.json",
+          "target": "/srv/.pronto/shell/schema/chart_cursor.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/chart_point.json",
+          "target": "/srv/.pronto/shell/schema/chart_point.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/chat_demo.json",
+          "target": "/srv/.pronto/shell/schema/chat_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/chat_row.json",
+          "target": "/srv/.pronto/shell/schema/chat_row.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/checkbox_demo.json",
+          "target": "/srv/.pronto/shell/schema/checkbox_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/collapsible_demo.json",
+          "target": "/srv/.pronto/shell/schema/collapsible_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/combobox_demo.json",
+          "target": "/srv/.pronto/shell/schema/combobox_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/command_demo.json",
+          "target": "/srv/.pronto/shell/schema/command_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/command_item.json",
+          "target": "/srv/.pronto/shell/schema/command_item.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/composition_demo.json",
+          "target": "/srv/.pronto/shell/schema/composition_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/context_menu_demo.json",
+          "target": "/srv/.pronto/shell/schema/context_menu_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/data_cursor.json",
+          "target": "/srv/.pronto/shell/schema/data_cursor.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/data_row.json",
+          "target": "/srv/.pronto/shell/schema/data_row.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/form_demo.json",
+          "target": "/srv/.pronto/shell/schema/form_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/menu_go_demo.json",
+          "target": "/srv/.pronto/shell/schema/menu_go_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/menu_option_demo.json",
+          "target": "/srv/.pronto/shell/schema/menu_option_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/menu_profile_demo.json",
+          "target": "/srv/.pronto/shell/schema/menu_profile_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/menubar_demo.json",
+          "target": "/srv/.pronto/shell/schema/menubar_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/nav_rail_item.json",
+          "target": "/srv/.pronto/shell/schema/nav_rail_item.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/nav_sidebar_demo.json",
+          "target": "/srv/.pronto/shell/schema/nav_sidebar_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/nav_state.json",
+          "target": "/srv/.pronto/shell/schema/nav_state.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/otp_demo.json",
+          "target": "/srv/.pronto/shell/schema/otp_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/pagination_demo.json",
+          "target": "/srv/.pronto/shell/schema/pagination_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/picker_demo.json",
+          "target": "/srv/.pronto/shell/schema/picker_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/progress_demo.json",
+          "target": "/srv/.pronto/shell/schema/progress_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/quiz_demo.json",
+          "target": "/srv/.pronto/shell/schema/quiz_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/radio_group_demo.json",
+          "target": "/srv/.pronto/shell/schema/radio_group_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/resizable_demo.json",
+          "target": "/srv/.pronto/shell/schema/resizable_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/select_all_demo.json",
+          "target": "/srv/.pronto/shell/schema/select_all_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/select_demo.json",
+          "target": "/srv/.pronto/shell/schema/select_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/select_option.json",
+          "target": "/srv/.pronto/shell/schema/select_option.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/slider_demo.json",
+          "target": "/srv/.pronto/shell/schema/slider_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/switch_demo.json",
+          "target": "/srv/.pronto/shell/schema/switch_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/table_query.json",
+          "target": "/srv/.pronto/shell/schema/table_query.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/table_row.json",
+          "target": "/srv/.pronto/shell/schema/table_row.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/tabs_demo.json",
+          "target": "/srv/.pronto/shell/schema/tabs_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/toast_demo.json",
+          "target": "/srv/.pronto/shell/schema/toast_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/toggle_demo.json",
+          "target": "/srv/.pronto/shell/schema/toggle_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/schema/toggle_group_demo.json",
+          "target": "/srv/.pronto/shell/schema/toggle_group_demo.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/catalog.json",
+          "target": "/srv/.pronto/shell/routes/catalog.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/switch.json",
+          "target": "/srv/.pronto/shell/routes/switch.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/tabs.json",
+          "target": "/srv/.pronto/shell/routes/tabs.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/picker.json",
+          "target": "/srv/.pronto/shell/routes/picker.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/toggle-group.json",
+          "target": "/srv/.pronto/shell/routes/toggle-group.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/accordion.json",
+          "target": "/srv/.pronto/shell/routes/accordion.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/overlays.json",
+          "target": "/srv/.pronto/shell/routes/overlays.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/primitives.json",
+          "target": "/srv/.pronto/shell/routes/primitives.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/combobox.json",
+          "target": "/srv/.pronto/shell/routes/combobox.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/checkbox.json",
+          "target": "/srv/.pronto/shell/routes/checkbox.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/radio-group.json",
+          "target": "/srv/.pronto/shell/routes/radio-group.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/pagination.json",
+          "target": "/srv/.pronto/shell/routes/pagination.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/toast.json",
+          "target": "/srv/.pronto/shell/routes/toast.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/slider.json",
+          "target": "/srv/.pronto/shell/routes/slider.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/resizable.json",
+          "target": "/srv/.pronto/shell/routes/resizable.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/command.json",
+          "target": "/srv/.pronto/shell/routes/command.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/select.json",
+          "target": "/srv/.pronto/shell/routes/select.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/breadcrumb.json",
+          "target": "/srv/.pronto/shell/routes/breadcrumb.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/menu.json",
+          "target": "/srv/.pronto/shell/routes/menu.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/sheet.json",
+          "target": "/srv/.pronto/shell/routes/sheet.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/form.json",
+          "target": "/srv/.pronto/shell/routes/form.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/table.json",
+          "target": "/srv/.pronto/shell/routes/table.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/data-table.json",
+          "target": "/srv/.pronto/shell/routes/data-table.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/navigation.json",
+          "target": "/srv/.pronto/shell/routes/navigation.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/popover.json",
+          "target": "/srv/.pronto/shell/routes/popover.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/input-otp.json",
+          "target": "/srv/.pronto/shell/routes/input-otp.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/hover-card.json",
+          "target": "/srv/.pronto/shell/routes/hover-card.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/chart.json",
+          "target": "/srv/.pronto/shell/routes/chart.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/atoms.json",
+          "target": "/srv/.pronto/shell/routes/atoms.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/composition.json",
+          "target": "/srv/.pronto/shell/routes/composition.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/chat.json",
+          "target": "/srv/.pronto/shell/routes/chat.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/questionnaire.json",
+          "target": "/srv/.pronto/shell/routes/questionnaire.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/routes/calendar.json",
+          "target": "/srv/.pronto/shell/routes/calendar.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/seed/calendar_cell.jsonl",
+          "target": "/srv/shell/seed/calendar_cell.jsonl"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/seed/calendar_demo.jsonl",
+          "target": "/srv/shell/seed/calendar_demo.jsonl"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/seed/chart_cursor.jsonl",
+          "target": "/srv/shell/seed/chart_cursor.jsonl"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/seed/chart_point.jsonl",
+          "target": "/srv/shell/seed/chart_point.jsonl"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/seed/chat_demo.jsonl",
+          "target": "/srv/shell/seed/chat_demo.jsonl"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/seed/chat_row.jsonl",
+          "target": "/srv/shell/seed/chat_row.jsonl"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/seed/command_demo.jsonl",
+          "target": "/srv/shell/seed/command_demo.jsonl"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/seed/command_item.jsonl",
+          "target": "/srv/shell/seed/command_item.jsonl"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/seed/data_cursor.jsonl",
+          "target": "/srv/shell/seed/data_cursor.jsonl"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/seed/data_row.jsonl",
+          "target": "/srv/shell/seed/data_row.jsonl"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/seed/nav_rail_item.jsonl",
+          "target": "/srv/shell/seed/nav_rail_item.jsonl"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/shell/seed/nav_state.jsonl",
+          "target": "/srv/shell/seed/nav_state.jsonl"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/design.css",
+          "target": "/srv/shell/design.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/catalog.html",
+          "target": "/srv/shell/screens/catalog.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/catalog.css",
+          "target": "/srv/shell/screens/catalog.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/switch.html",
+          "target": "/srv/shell/screens/switch.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/switch.css",
+          "target": "/srv/shell/screens/switch.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/tabs.html",
+          "target": "/srv/shell/screens/tabs.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/tabs.css",
+          "target": "/srv/shell/screens/tabs.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/picker.html",
+          "target": "/srv/shell/screens/picker.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/picker.css",
+          "target": "/srv/shell/screens/picker.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/toggle-group.html",
+          "target": "/srv/shell/screens/toggle-group.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/toggle-group.css",
+          "target": "/srv/shell/screens/toggle-group.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/accordion.html",
+          "target": "/srv/shell/screens/accordion.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/accordion.css",
+          "target": "/srv/shell/screens/accordion.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/overlays.html",
+          "target": "/srv/shell/screens/overlays.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/overlays.css",
+          "target": "/srv/shell/screens/overlays.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/primitives.html",
+          "target": "/srv/shell/screens/primitives.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/primitives.css",
+          "target": "/srv/shell/screens/primitives.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/combobox.html",
+          "target": "/srv/shell/screens/combobox.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/combobox.css",
+          "target": "/srv/shell/screens/combobox.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/checkbox.html",
+          "target": "/srv/shell/screens/checkbox.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/checkbox.css",
+          "target": "/srv/shell/screens/checkbox.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/radio-group.html",
+          "target": "/srv/shell/screens/radio-group.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/radio-group.css",
+          "target": "/srv/shell/screens/radio-group.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/pagination.html",
+          "target": "/srv/shell/screens/pagination.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/pagination.css",
+          "target": "/srv/shell/screens/pagination.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/toast.html",
+          "target": "/srv/shell/screens/toast.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/toast.css",
+          "target": "/srv/shell/screens/toast.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/slider.html",
+          "target": "/srv/shell/screens/slider.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/slider.css",
+          "target": "/srv/shell/screens/slider.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/resizable.html",
+          "target": "/srv/shell/screens/resizable.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/resizable.css",
+          "target": "/srv/shell/screens/resizable.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/command.html",
+          "target": "/srv/shell/screens/command.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/command.css",
+          "target": "/srv/shell/screens/command.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/select.html",
+          "target": "/srv/shell/screens/select.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/select.css",
+          "target": "/srv/shell/screens/select.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/breadcrumb.html",
+          "target": "/srv/shell/screens/breadcrumb.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/breadcrumb.css",
+          "target": "/srv/shell/screens/breadcrumb.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/menu.html",
+          "target": "/srv/shell/screens/menu.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/menu.css",
+          "target": "/srv/shell/screens/menu.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/sheet.html",
+          "target": "/srv/shell/screens/sheet.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/sheet.css",
+          "target": "/srv/shell/screens/sheet.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/form.html",
+          "target": "/srv/shell/screens/form.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/form.css",
+          "target": "/srv/shell/screens/form.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/table.html",
+          "target": "/srv/shell/screens/table.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/table.css",
+          "target": "/srv/shell/screens/table.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/data-table.html",
+          "target": "/srv/shell/screens/data-table.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/data-table.css",
+          "target": "/srv/shell/screens/data-table.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/navigation.html",
+          "target": "/srv/shell/screens/navigation.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/navigation.css",
+          "target": "/srv/shell/screens/navigation.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/popover.html",
+          "target": "/srv/shell/screens/popover.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/popover.css",
+          "target": "/srv/shell/screens/popover.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/input-otp.html",
+          "target": "/srv/shell/screens/input-otp.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/input-otp.css",
+          "target": "/srv/shell/screens/input-otp.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/hover-card.html",
+          "target": "/srv/shell/screens/hover-card.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/hover-card.css",
+          "target": "/srv/shell/screens/hover-card.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/chart.html",
+          "target": "/srv/shell/screens/chart.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/chart.css",
+          "target": "/srv/shell/screens/chart.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/atoms.html",
+          "target": "/srv/shell/screens/atoms.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/atoms.css",
+          "target": "/srv/shell/screens/atoms.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/composition.html",
+          "target": "/srv/shell/screens/composition.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/composition.css",
+          "target": "/srv/shell/screens/composition.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/chat.html",
+          "target": "/srv/shell/screens/chat.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/chat.css",
+          "target": "/srv/shell/screens/chat.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/questionnaire.html",
+          "target": "/srv/shell/screens/questionnaire.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/questionnaire.css",
+          "target": "/srv/shell/screens/questionnaire.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/calendar.html",
+          "target": "/srv/shell/screens/calendar.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/screens/calendar.css",
+          "target": "/srv/shell/screens/calendar.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/flip-of.js",
+          "target": "/srv/shell/handlers/flip-of.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/has-nondigit.js",
+          "target": "/srv/shell/handlers/has-nondigit.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/has-prefix.js",
+          "target": "/srv/shell/handlers/has-prefix.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/is-code.js",
+          "target": "/srv/shell/handlers/is-code.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/is-digits.js",
+          "target": "/srv/shell/handlers/is-digits.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/is-key.js",
+          "target": "/srv/shell/handlers/is-key.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/is-printable.js",
+          "target": "/srv/shell/handlers/is-printable.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/month-step.js",
+          "target": "/srv/shell/handlers/month-step.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/roll-up.js",
+          "target": "/srv/shell/handlers/roll-up.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/starts-with.js",
+          "target": "/srv/shell/handlers/starts-with.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/type-into.js",
+          "target": "/srv/shell/handlers/type-into.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/unless-answered.js",
+          "target": "/srv/shell/handlers/unless-answered.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/handlers/unless-typed.js",
+          "target": "/srv/shell/handlers/unless-typed.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../shell/shared/chrome.css",
+          "target": "/srv/shell/shared/chrome.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../brief.md",
+          "target": "/srv/docs/brief.md"
+        },
+        {
+          "action": "rebuild",
+          "path": "../brief.html",
+          "target": "/srv/docs/brief.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../journal.html",
+          "target": "/srv/docs/journal.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../ir.html",
+          "target": "/srv/docs/ir.html"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/card.css",
+          "target": "/srv/docs/.pronto/ir/card.css"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/cards.js",
+          "target": "/srv/docs/.pronto/ir/cards.js"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/cards.json",
+          "target": "/srv/docs/.pronto/ir/cards.json"
+        },
+        {
+          "action": "rebuild",
+          "path": "../acceptance.md",
+          "target": "/srv/docs/acceptance.md"
+        },
+        {
+          "action": "rebuild",
+          "path": "../DESIGN.md",
+          "target": "/srv/docs/DESIGN.md"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-accordion.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-accordion.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-app.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-app.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-calendar.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-calendar.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-chart.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-chart.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-chat.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-chat.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-checkbox.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-checkbox.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-combobox.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-combobox.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-command.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-command.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-composition.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-composition.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-data-table.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-data-table.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-form.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-form.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-input-otp.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-input-otp.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-menu.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-menu.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-navigation.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-navigation.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-pagination.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-pagination.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-picker.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-picker.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-questionnaire.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-questionnaire.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-radio-group.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-radio-group.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-resizable.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-resizable.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-select.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-select.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-slider.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-slider.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-switch.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-switch.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-table.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-table.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-tabs.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-tabs.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-toast.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-toast.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../.pronto/ir/neighbourhood-toggle-group.svg",
+          "target": "/srv/docs/.pronto/ir/neighbourhood-toggle-group.svg"
+        },
+        {
+          "action": "rebuild",
+          "path": "../robots.txt",
+          "target": "/srv/robots.txt"
+        },
+        {
+          "action": "rebuild",
+          "path": "../sitemap.xml",
+          "target": "/srv/sitemap.xml"
+        }
+      ]
+    }
+  },
+  "process-compose": {
+    "activate": "mise x --"
+  },
+  "healthcheck": {
+    "template": "http200",
+    "scheme": "http",
+    "host": "127.0.0.1",
+    "port": 8080,
+    "path": "/health",
+    "url": "http://127.0.0.1:8080/health",
+    "headers": {},
+    "interval": "5s",
+    "start_interval": "500ms",
+    "timeout": "5s",
+    "retries": 30,
+    "start_period": "10s"
+  },
+  "entrypoint": {
+    "name": "entrypoint",
+    "do": "let origin = ($env.ORIGIN? | default \"\"); let h = ($origin | str replace -r '^https?://' ''); if ($h == $origin) or ($h | is-empty) or ($h !~ '^[A-Za-z0-9.:-]+$') { print -e $\"ORIGIN '($origin)' is no origin: set it to the scheme and host readers reach the door at, as https://app.example\"; exit 1 }; let p = (if ($h | str contains \":\") { $h | split row \":\" | last } else { \"8443\" }); let tls_port = (if (($env.CADDY_TLS_HOST_PORT? | default \"\") != \"\") { $env.CADDY_TLS_HOST_PORT } else { $p }); let work = ($env.BAYT_LOCAL_WORK_DIR? | default $nu.temp-dir); let cdir = ($work | path join $\"caddy-($nu.pid)-(random int 1000..9999)\"); mkdir ($cdir | path join \"data\") ($cdir | path join \"config\"); let env_file = ($cdir | path join \"env\"); let certs = (($env.CADDY_CERT_DIR? | default \".certs\") | path expand | str replace -a (char -u 5c) '/'); let served_dir = ($env.BAYT_LOCAL_SERVED_DIR? | default \"\"); let is_local = (($served_dir != \"\") and (($served_dir | path join \"srv\") | path exists)); let cfg_src = (if $is_local { '.pronto/docker/Caddyfile' } else { ($env.CADDY_CONFIG_FILE? | default (if ('.pronto/docker/Caddyfile' | path exists) { '.pronto/docker/Caddyfile' } else { \"/etc/caddy/Caddyfile\" })) }); mut env_lines = [$\"CADDY_TLS_HOST_PORT=($tls_port)\"]; mut extra_env = { XDG_DATA_HOME: ($env.CADDY_DATA_HOME? | default ($cdir | path join \"data\")), XDG_CONFIG_HOME: ($cdir | path join \"config\"), CADDY_TLS_HOST_PORT: $tls_port }; if $is_local { let served_fwd = ($served_dir | path expand | str replace -a (char -u 5c) '/'); let srv_root = $\"($served_fwd)/srv\"; let omni_root = $\"($served_fwd)/omnishell\"; $env_lines = ($env_lines | append [$\"CADDY_DOOR_PORT=($tls_port)\" $\"PRONTO_SRV_ROOT=($srv_root)\" $\"PRONTO_OMNISHELL_ROOT=($omni_root)\"]); $extra_env = ($extra_env | merge { CADDY_DOOR_PORT: $tls_port, PRONTO_SRV_ROOT: $srv_root, PRONTO_OMNISHELL_ROOT: $omni_root }) }; if (($certs | path join \"localhost.pem\") | path exists) { let tv = $\"($certs)/localhost.pem ($certs)/localhost-key.pem\"; $env_lines = ($env_lines | append $\"CADDY_TLS=($tv)\"); $extra_env = ($extra_env | merge { CADDY_TLS: $tv }) }; let sfile = ($env.CADDY_SCRIPTS_FILE? | default (if (($env.BAYT_LOCAL_SERVED_DIR? | default \"\") != \"\") { ($env.BAYT_LOCAL_SERVED_DIR | path join \"caddy/release-scripts\") } else { \"/etc/caddy/release-scripts\" })); let rel = (if ($sfile | path exists) { open --raw $sfile | str trim } else { \"\" }); $env_lines = ($env_lines | append $\"PRONTO_RELEASE_SCRIPTS=($rel)\"); $extra_env = ($extra_env | merge { PRONTO_RELEASE_SCRIPTS: $rel }); ($env_lines | str join (char nl)) + (char nl) | save -f $env_file; def roots [v: any] { match ($v | describe | str replace -r '<.*' '') { \"record\" => { $v | items {|k, x| if $k == \"root\" and ($x | describe) == \"string\" { [$x] } else { roots $x } } | flatten }, \"list\" | \"table\" => { $v | each {|x| roots $x } | flatten }, _ => [] } }; with-env $extra_env { let adapted = (^caddy adapt --envfile $env_file --config $cfg_src --adapter caddyfile); for r in (roots ($adapted | from json | get -o apps.http) | uniq) { if ($r | path exists) { do { cd $r; glob \"**/*\" --no-dir } | where ($it | path type) == \"file\" and (not ($it | str ends-with \".etag\")) | each {|f| let etag = $\"($f).etag\"; if (not ($etag | path exists)) { let d = (open --raw $f | hash sha256); ((char dquote) + $d + (char dquote)) | save --raw -f $etag } } | ignore } }; exec caddy run --envfile $env_file --config $cfg_src --adapter caddyfile }",
+    "priority": 0,
+    "shell": "nu",
+    "stop": false,
+    "srcs": {
+      "globs": [],
+      "defaultGlobs": null,
+      "exclude": [],
+      "defaultExclude": null
+    },
+    "env": {
+      "ELECTRIC_SECRET": "${ELECTRIC_SECRET:-dev-electric-secret}",
+      "ORIGIN": [
+        "${ORIGIN:-https://",
+        {
+          "port": "door",
+          "part": "addr",
+          "host": "localhost",
+          "prefix": "",
+          "suffix": ""
+        },
+        "}"
+      ]
+    },
+    "after": {},
+    "host": true,
+    "dockerfile": {
+      "do": "case \"${ORIGIN#http://}\" in \"$ORIGIN\") h=${ORIGIN#https://};; *) h=${ORIGIN#http://};; esac; case \"$h\" in \"$ORIGIN\"|\"\"|*[!A-Za-z0-9.:-]*) echo \"ORIGIN '$ORIGIN' is no origin: set it to the scheme and host readers reach the door at, as https://app.example\" >&2; exit 1;; esac; : > /etc/caddy/env; case \"$h\" in *:*) _p=${h##*:};; *) _p=8443;; esac; export CADDY_TLS_HOST_PORT=\"${CADDY_TLS_HOST_PORT:-$_p}\"; printf 'CADDY_TLS_HOST_PORT=%s\\n' \"$CADDY_TLS_HOST_PORT\" >> /etc/caddy/env; if [ -f /certs/localhost.pem ]; then export CADDY_TLS='/certs/localhost.pem /certs/localhost-key.pem'; printf 'CADDY_TLS=%s\\n' \"$CADDY_TLS\" >> /etc/caddy/env; fi; PRONTO_RELEASE_SCRIPTS=$(cat /etc/caddy/release-scripts); export PRONTO_RELEASE_SCRIPTS; printf 'PRONTO_RELEASE_SCRIPTS=%s\\n' \"$PRONTO_RELEASE_SCRIPTS\" >> /etc/caddy/env; set -e -o pipefail; roots=$(caddy adapt --envfile /etc/caddy/env --config /etc/caddy/Caddyfile --adapter caddyfile | awk '{ while (match($0, /\"root\":\"[^\"]*\"/)) { print substr($0, RSTART + 8, RLENGTH - 9); $0 = substr($0, RSTART + RLENGTH) } }' | sort -u); if [ -n \"$roots\" ]; then find $roots -type f ! -name '*.etag' -exec sh -c 'set -e; q=$1; shift; for f do h=$(sha256sum < \"$f\"); printf \"$q%s$q\" \"${h%% *}\" > \"$f.etag\"; done' sh '\"' {} +; fi; exec caddy run --envfile /etc/caddy/env --config /etc/caddy/Caddyfile --adapter caddyfile",
+      "shell": "sh"
+    }
+  },
+  "expose": {
+    "http": {
+      "port": 8080,
+      "env": "PORT"
+    },
+    "door": {
+      "port": 8443,
+      "udp": true,
+      "publish": {
+        "environment": "CADDY_TLS_HOST_PORT"
+      }
+    }
+  },
+  "cmds": [],
+  "cache": {
+    "full": false,
+    "similar": false
+  }
+}

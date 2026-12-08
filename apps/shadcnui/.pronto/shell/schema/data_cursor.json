@@ -1,0 +1,81 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "typing",
+      "defaulted": true,
+      "enum": [
+        "typing"
+      ],
+      "name": "state",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 48
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "query",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 24
+      },
+      "default": "INV-1024",
+      "defaulted": true,
+      "name": "cursor",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "id_asc",
+      "defaulted": true,
+      "enum": [
+        "id_asc",
+        "id_desc",
+        "amount_asc",
+        "amount_desc"
+      ],
+      "name": "sort",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "ascending",
+      "defaulted": true,
+      "enum": [
+        "ascending",
+        "descending",
+        "none"
+      ],
+      "name": "srt_id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "none",
+      "defaulted": true,
+      "enum": [
+        "ascending",
+        "descending",
+        "none"
+      ],
+      "name": "srt_amount",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "view",
+      "defaulted": true,
+      "enum": [
+        "view",
+        "go"
+      ],
+      "name": "caret",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "true",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_view",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "false",
+      "defaulted": true,
+      "enum": [
+        "true",
+        "false"
+      ],
+      "name": "cur_go",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "0",
+      "defaulted": true,
+      "enum": [
+        "0",
+        "-1"
+      ],
+      "name": "tab_view",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "-1",
+      "defaulted": true,
+      "enum": [
+        "0",
+        "-1"
+      ],
+      "name": "tab_go",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

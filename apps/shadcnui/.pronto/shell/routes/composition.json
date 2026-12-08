@@ -1,0 +1,22 @@
+{
+  "path": "/composition",
+  "screen": "composition",
+  "nav": {
+    "label": "Item · Input group · Button group",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/composition.html",
+    "css": "shell/screens/composition.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}

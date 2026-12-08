@@ -43,6 +43,11 @@
       "watch": true
     },
     {
+      "file": "interpreter/time.js",
+      "target": "/omnishell/interpreter/time.js",
+      "watch": true
+    },
+    {
       "file": "interpreter/fragment.js",
       "target": "/omnishell/interpreter/fragment.js",
       "watch": true
@@ -50,6 +55,11 @@
     {
       "file": "interpreter/data-sync.js",
       "target": "/omnishell/interpreter/data-sync.js",
+      "watch": true
+    },
+    {
+      "file": "interpreter/feature-flags.js",
+      "target": "/omnishell/interpreter/feature-flags.js",
       "watch": true
     },
     {
@@ -238,6 +248,16 @@
       "watch": true
     },
     {
+      "file": "interpreter/vendor/flagd.js",
+      "target": "/omnishell/interpreter/vendor/flagd.js",
+      "watch": true
+    },
+    {
+      "file": "interpreter/vendor/openfeature.js",
+      "target": "/omnishell/interpreter/vendor/openfeature.js",
+      "watch": true
+    },
+    {
       "file": "interpreter/vendor/xstate.js",
       "target": "/omnishell/interpreter/vendor/xstate.js",
       "watch": true
@@ -303,13 +323,453 @@
       "watch": true
     },
     {
-      "file": "shell/shell.yaml",
-      "target": "/srv/shell/shell.yaml",
+      "file": ".pronto/shell/index.json",
+      "target": "/srv/.pronto/shell/index.json",
       "watch": true
     },
     {
-      "file": "shell/shell.json",
-      "target": "/srv/shell/shell.json",
+      "file": ".pronto/shell/schema/accordion_multi_demo.json",
+      "target": "/srv/.pronto/shell/schema/accordion_multi_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/accordion_single_demo.json",
+      "target": "/srv/.pronto/shell/schema/accordion_single_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/calendar_cell.json",
+      "target": "/srv/.pronto/shell/schema/calendar_cell.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/calendar_demo.json",
+      "target": "/srv/.pronto/shell/schema/calendar_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/carousel_demo.json",
+      "target": "/srv/.pronto/shell/schema/carousel_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/chart_cursor.json",
+      "target": "/srv/.pronto/shell/schema/chart_cursor.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/chart_point.json",
+      "target": "/srv/.pronto/shell/schema/chart_point.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/chat_demo.json",
+      "target": "/srv/.pronto/shell/schema/chat_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/chat_row.json",
+      "target": "/srv/.pronto/shell/schema/chat_row.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/checkbox_demo.json",
+      "target": "/srv/.pronto/shell/schema/checkbox_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/collapsible_demo.json",
+      "target": "/srv/.pronto/shell/schema/collapsible_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/combobox_demo.json",
+      "target": "/srv/.pronto/shell/schema/combobox_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/command_demo.json",
+      "target": "/srv/.pronto/shell/schema/command_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/command_item.json",
+      "target": "/srv/.pronto/shell/schema/command_item.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/composition_demo.json",
+      "target": "/srv/.pronto/shell/schema/composition_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/context_menu_demo.json",
+      "target": "/srv/.pronto/shell/schema/context_menu_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/data_cursor.json",
+      "target": "/srv/.pronto/shell/schema/data_cursor.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/data_row.json",
+      "target": "/srv/.pronto/shell/schema/data_row.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/form_demo.json",
+      "target": "/srv/.pronto/shell/schema/form_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/menu_go_demo.json",
+      "target": "/srv/.pronto/shell/schema/menu_go_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/menu_option_demo.json",
+      "target": "/srv/.pronto/shell/schema/menu_option_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/menu_profile_demo.json",
+      "target": "/srv/.pronto/shell/schema/menu_profile_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/menubar_demo.json",
+      "target": "/srv/.pronto/shell/schema/menubar_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/nav_rail_item.json",
+      "target": "/srv/.pronto/shell/schema/nav_rail_item.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/nav_sidebar_demo.json",
+      "target": "/srv/.pronto/shell/schema/nav_sidebar_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/nav_state.json",
+      "target": "/srv/.pronto/shell/schema/nav_state.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/otp_demo.json",
+      "target": "/srv/.pronto/shell/schema/otp_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/pagination_demo.json",
+      "target": "/srv/.pronto/shell/schema/pagination_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/picker_demo.json",
+      "target": "/srv/.pronto/shell/schema/picker_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/progress_demo.json",
+      "target": "/srv/.pronto/shell/schema/progress_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/quiz_demo.json",
+      "target": "/srv/.pronto/shell/schema/quiz_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/radio_group_demo.json",
+      "target": "/srv/.pronto/shell/schema/radio_group_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/resizable_demo.json",
+      "target": "/srv/.pronto/shell/schema/resizable_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/select_all_demo.json",
+      "target": "/srv/.pronto/shell/schema/select_all_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/select_demo.json",
+      "target": "/srv/.pronto/shell/schema/select_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/select_option.json",
+      "target": "/srv/.pronto/shell/schema/select_option.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/slider_demo.json",
+      "target": "/srv/.pronto/shell/schema/slider_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/switch_demo.json",
+      "target": "/srv/.pronto/shell/schema/switch_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/table_query.json",
+      "target": "/srv/.pronto/shell/schema/table_query.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/table_row.json",
+      "target": "/srv/.pronto/shell/schema/table_row.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/tabs_demo.json",
+      "target": "/srv/.pronto/shell/schema/tabs_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/toast_demo.json",
+      "target": "/srv/.pronto/shell/schema/toast_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/toggle_demo.json",
+      "target": "/srv/.pronto/shell/schema/toggle_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/schema/toggle_group_demo.json",
+      "target": "/srv/.pronto/shell/schema/toggle_group_demo.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/catalog.json",
+      "target": "/srv/.pronto/shell/routes/catalog.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/switch.json",
+      "target": "/srv/.pronto/shell/routes/switch.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/tabs.json",
+      "target": "/srv/.pronto/shell/routes/tabs.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/picker.json",
+      "target": "/srv/.pronto/shell/routes/picker.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/toggle-group.json",
+      "target": "/srv/.pronto/shell/routes/toggle-group.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/accordion.json",
+      "target": "/srv/.pronto/shell/routes/accordion.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/overlays.json",
+      "target": "/srv/.pronto/shell/routes/overlays.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/primitives.json",
+      "target": "/srv/.pronto/shell/routes/primitives.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/combobox.json",
+      "target": "/srv/.pronto/shell/routes/combobox.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/checkbox.json",
+      "target": "/srv/.pronto/shell/routes/checkbox.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/radio-group.json",
+      "target": "/srv/.pronto/shell/routes/radio-group.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/pagination.json",
+      "target": "/srv/.pronto/shell/routes/pagination.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/toast.json",
+      "target": "/srv/.pronto/shell/routes/toast.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/slider.json",
+      "target": "/srv/.pronto/shell/routes/slider.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/resizable.json",
+      "target": "/srv/.pronto/shell/routes/resizable.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/command.json",
+      "target": "/srv/.pronto/shell/routes/command.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/select.json",
+      "target": "/srv/.pronto/shell/routes/select.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/breadcrumb.json",
+      "target": "/srv/.pronto/shell/routes/breadcrumb.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/menu.json",
+      "target": "/srv/.pronto/shell/routes/menu.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/sheet.json",
+      "target": "/srv/.pronto/shell/routes/sheet.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/form.json",
+      "target": "/srv/.pronto/shell/routes/form.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/table.json",
+      "target": "/srv/.pronto/shell/routes/table.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/data-table.json",
+      "target": "/srv/.pronto/shell/routes/data-table.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/navigation.json",
+      "target": "/srv/.pronto/shell/routes/navigation.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/popover.json",
+      "target": "/srv/.pronto/shell/routes/popover.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/input-otp.json",
+      "target": "/srv/.pronto/shell/routes/input-otp.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/hover-card.json",
+      "target": "/srv/.pronto/shell/routes/hover-card.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/chart.json",
+      "target": "/srv/.pronto/shell/routes/chart.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/atoms.json",
+      "target": "/srv/.pronto/shell/routes/atoms.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/composition.json",
+      "target": "/srv/.pronto/shell/routes/composition.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/chat.json",
+      "target": "/srv/.pronto/shell/routes/chat.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/questionnaire.json",
+      "target": "/srv/.pronto/shell/routes/questionnaire.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/routes/calendar.json",
+      "target": "/srv/.pronto/shell/routes/calendar.json",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/seed/calendar_cell.jsonl",
+      "target": "/srv/.pronto/shell/seed/calendar_cell.jsonl",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/seed/calendar_demo.jsonl",
+      "target": "/srv/.pronto/shell/seed/calendar_demo.jsonl",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/seed/chart_cursor.jsonl",
+      "target": "/srv/.pronto/shell/seed/chart_cursor.jsonl",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/seed/chart_point.jsonl",
+      "target": "/srv/.pronto/shell/seed/chart_point.jsonl",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/seed/chat_demo.jsonl",
+      "target": "/srv/.pronto/shell/seed/chat_demo.jsonl",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/seed/chat_row.jsonl",
+      "target": "/srv/.pronto/shell/seed/chat_row.jsonl",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/seed/command_demo.jsonl",
+      "target": "/srv/.pronto/shell/seed/command_demo.jsonl",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/seed/command_item.jsonl",
+      "target": "/srv/.pronto/shell/seed/command_item.jsonl",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/seed/data_cursor.jsonl",
+      "target": "/srv/.pronto/shell/seed/data_cursor.jsonl",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/seed/data_row.jsonl",
+      "target": "/srv/.pronto/shell/seed/data_row.jsonl",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/seed/nav_rail_item.jsonl",
+      "target": "/srv/.pronto/shell/seed/nav_rail_item.jsonl",
+      "watch": true
+    },
+    {
+      "file": ".pronto/shell/seed/nav_state.jsonl",
+      "target": "/srv/.pronto/shell/seed/nav_state.jsonl",
       "watch": true
     },
     {
@@ -738,8 +1198,18 @@
       "watch": true
     },
     {
-      "file": "ir/card.css",
-      "target": "/srv/docs/ir/card.css",
+      "file": ".pronto/ir/card.css",
+      "target": "/srv/docs/.pronto/ir/card.css",
+      "watch": true
+    },
+    {
+      "file": ".pronto/ir/cards.js",
+      "target": "/srv/docs/.pronto/ir/cards.js",
+      "watch": true
+    },
+    {
+      "file": ".pronto/ir/cards.json",
+      "target": "/srv/docs/.pronto/ir/cards.json",
       "watch": true
     },
     {
@@ -753,133 +1223,133 @@
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-accordion.svg",
-      "target": "/srv/docs/ir/neighbourhood-accordion.svg",
+      "file": ".pronto/ir/neighbourhood-accordion.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-accordion.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-app.svg",
-      "target": "/srv/docs/ir/neighbourhood-app.svg",
+      "file": ".pronto/ir/neighbourhood-app.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-app.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-calendar.svg",
-      "target": "/srv/docs/ir/neighbourhood-calendar.svg",
+      "file": ".pronto/ir/neighbourhood-calendar.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-calendar.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-chart.svg",
-      "target": "/srv/docs/ir/neighbourhood-chart.svg",
+      "file": ".pronto/ir/neighbourhood-chart.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-chart.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-chat.svg",
-      "target": "/srv/docs/ir/neighbourhood-chat.svg",
+      "file": ".pronto/ir/neighbourhood-chat.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-chat.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-checkbox.svg",
-      "target": "/srv/docs/ir/neighbourhood-checkbox.svg",
+      "file": ".pronto/ir/neighbourhood-checkbox.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-checkbox.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-combobox.svg",
-      "target": "/srv/docs/ir/neighbourhood-combobox.svg",
+      "file": ".pronto/ir/neighbourhood-combobox.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-combobox.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-command.svg",
-      "target": "/srv/docs/ir/neighbourhood-command.svg",
+      "file": ".pronto/ir/neighbourhood-command.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-command.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-composition.svg",
-      "target": "/srv/docs/ir/neighbourhood-composition.svg",
+      "file": ".pronto/ir/neighbourhood-composition.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-composition.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-data-table.svg",
-      "target": "/srv/docs/ir/neighbourhood-data-table.svg",
+      "file": ".pronto/ir/neighbourhood-data-table.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-data-table.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-form.svg",
-      "target": "/srv/docs/ir/neighbourhood-form.svg",
+      "file": ".pronto/ir/neighbourhood-form.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-form.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-input-otp.svg",
-      "target": "/srv/docs/ir/neighbourhood-input-otp.svg",
+      "file": ".pronto/ir/neighbourhood-input-otp.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-input-otp.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-menu.svg",
-      "target": "/srv/docs/ir/neighbourhood-menu.svg",
+      "file": ".pronto/ir/neighbourhood-menu.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-menu.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-navigation.svg",
-      "target": "/srv/docs/ir/neighbourhood-navigation.svg",
+      "file": ".pronto/ir/neighbourhood-navigation.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-navigation.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-pagination.svg",
-      "target": "/srv/docs/ir/neighbourhood-pagination.svg",
+      "file": ".pronto/ir/neighbourhood-pagination.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-pagination.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-picker.svg",
-      "target": "/srv/docs/ir/neighbourhood-picker.svg",
+      "file": ".pronto/ir/neighbourhood-picker.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-picker.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-questionnaire.svg",
-      "target": "/srv/docs/ir/neighbourhood-questionnaire.svg",
+      "file": ".pronto/ir/neighbourhood-questionnaire.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-questionnaire.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-radio-group.svg",
-      "target": "/srv/docs/ir/neighbourhood-radio-group.svg",
+      "file": ".pronto/ir/neighbourhood-radio-group.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-radio-group.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-resizable.svg",
-      "target": "/srv/docs/ir/neighbourhood-resizable.svg",
+      "file": ".pronto/ir/neighbourhood-resizable.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-resizable.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-select.svg",
-      "target": "/srv/docs/ir/neighbourhood-select.svg",
+      "file": ".pronto/ir/neighbourhood-select.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-select.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-slider.svg",
-      "target": "/srv/docs/ir/neighbourhood-slider.svg",
+      "file": ".pronto/ir/neighbourhood-slider.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-slider.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-switch.svg",
-      "target": "/srv/docs/ir/neighbourhood-switch.svg",
+      "file": ".pronto/ir/neighbourhood-switch.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-switch.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-table.svg",
-      "target": "/srv/docs/ir/neighbourhood-table.svg",
+      "file": ".pronto/ir/neighbourhood-table.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-table.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-tabs.svg",
-      "target": "/srv/docs/ir/neighbourhood-tabs.svg",
+      "file": ".pronto/ir/neighbourhood-tabs.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-tabs.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-toast.svg",
-      "target": "/srv/docs/ir/neighbourhood-toast.svg",
+      "file": ".pronto/ir/neighbourhood-toast.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-toast.svg",
       "watch": true
     },
     {
-      "file": "ir/neighbourhood-toggle-group.svg",
-      "target": "/srv/docs/ir/neighbourhood-toggle-group.svg",
+      "file": ".pronto/ir/neighbourhood-toggle-group.svg",
+      "target": "/srv/docs/.pronto/ir/neighbourhood-toggle-group.svg",
       "watch": true
     },
     {

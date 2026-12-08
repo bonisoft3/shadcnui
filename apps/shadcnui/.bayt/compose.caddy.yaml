@@ -18,7 +18,7 @@ services:
     develop:
       watch:
       - action: sync+restart
-        path: ../docker/Caddyfile
+        path: ../.pronto/docker/Caddyfile
         target: /etc/caddy/Caddyfile
       - action: sync+restart
         path: ../.certs
@@ -36,11 +36,275 @@ services:
         path: ../offline-first-sw.js
         target: /srv/offline-first-sw.js
       - action: rebuild
-        path: ../shell/shell.yaml
-        target: /srv/shell/shell.yaml
+        path: ../.pronto/shell/index.json
+        target: /srv/.pronto/shell/index.json
       - action: rebuild
-        path: ../shell/shell.json
-        target: /srv/shell/shell.json
+        path: ../.pronto/shell/schema/accordion_multi_demo.json
+        target: /srv/.pronto/shell/schema/accordion_multi_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/accordion_single_demo.json
+        target: /srv/.pronto/shell/schema/accordion_single_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/calendar_cell.json
+        target: /srv/.pronto/shell/schema/calendar_cell.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/calendar_demo.json
+        target: /srv/.pronto/shell/schema/calendar_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/carousel_demo.json
+        target: /srv/.pronto/shell/schema/carousel_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/chart_cursor.json
+        target: /srv/.pronto/shell/schema/chart_cursor.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/chart_point.json
+        target: /srv/.pronto/shell/schema/chart_point.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/chat_demo.json
+        target: /srv/.pronto/shell/schema/chat_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/chat_row.json
+        target: /srv/.pronto/shell/schema/chat_row.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/checkbox_demo.json
+        target: /srv/.pronto/shell/schema/checkbox_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/collapsible_demo.json
+        target: /srv/.pronto/shell/schema/collapsible_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/combobox_demo.json
+        target: /srv/.pronto/shell/schema/combobox_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/command_demo.json
+        target: /srv/.pronto/shell/schema/command_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/command_item.json
+        target: /srv/.pronto/shell/schema/command_item.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/composition_demo.json
+        target: /srv/.pronto/shell/schema/composition_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/context_menu_demo.json
+        target: /srv/.pronto/shell/schema/context_menu_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/data_cursor.json
+        target: /srv/.pronto/shell/schema/data_cursor.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/data_row.json
+        target: /srv/.pronto/shell/schema/data_row.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/form_demo.json
+        target: /srv/.pronto/shell/schema/form_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/menu_go_demo.json
+        target: /srv/.pronto/shell/schema/menu_go_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/menu_option_demo.json
+        target: /srv/.pronto/shell/schema/menu_option_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/menu_profile_demo.json
+        target: /srv/.pronto/shell/schema/menu_profile_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/menubar_demo.json
+        target: /srv/.pronto/shell/schema/menubar_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/nav_rail_item.json
+        target: /srv/.pronto/shell/schema/nav_rail_item.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/nav_sidebar_demo.json
+        target: /srv/.pronto/shell/schema/nav_sidebar_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/nav_state.json
+        target: /srv/.pronto/shell/schema/nav_state.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/otp_demo.json
+        target: /srv/.pronto/shell/schema/otp_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/pagination_demo.json
+        target: /srv/.pronto/shell/schema/pagination_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/picker_demo.json
+        target: /srv/.pronto/shell/schema/picker_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/progress_demo.json
+        target: /srv/.pronto/shell/schema/progress_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/quiz_demo.json
+        target: /srv/.pronto/shell/schema/quiz_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/radio_group_demo.json
+        target: /srv/.pronto/shell/schema/radio_group_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/resizable_demo.json
+        target: /srv/.pronto/shell/schema/resizable_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/select_all_demo.json
+        target: /srv/.pronto/shell/schema/select_all_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/select_demo.json
+        target: /srv/.pronto/shell/schema/select_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/select_option.json
+        target: /srv/.pronto/shell/schema/select_option.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/slider_demo.json
+        target: /srv/.pronto/shell/schema/slider_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/switch_demo.json
+        target: /srv/.pronto/shell/schema/switch_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/table_query.json
+        target: /srv/.pronto/shell/schema/table_query.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/table_row.json
+        target: /srv/.pronto/shell/schema/table_row.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/tabs_demo.json
+        target: /srv/.pronto/shell/schema/tabs_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/toast_demo.json
+        target: /srv/.pronto/shell/schema/toast_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/toggle_demo.json
+        target: /srv/.pronto/shell/schema/toggle_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/schema/toggle_group_demo.json
+        target: /srv/.pronto/shell/schema/toggle_group_demo.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/catalog.json
+        target: /srv/.pronto/shell/routes/catalog.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/switch.json
+        target: /srv/.pronto/shell/routes/switch.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/tabs.json
+        target: /srv/.pronto/shell/routes/tabs.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/picker.json
+        target: /srv/.pronto/shell/routes/picker.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/toggle-group.json
+        target: /srv/.pronto/shell/routes/toggle-group.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/accordion.json
+        target: /srv/.pronto/shell/routes/accordion.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/overlays.json
+        target: /srv/.pronto/shell/routes/overlays.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/primitives.json
+        target: /srv/.pronto/shell/routes/primitives.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/combobox.json
+        target: /srv/.pronto/shell/routes/combobox.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/checkbox.json
+        target: /srv/.pronto/shell/routes/checkbox.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/radio-group.json
+        target: /srv/.pronto/shell/routes/radio-group.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/pagination.json
+        target: /srv/.pronto/shell/routes/pagination.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/toast.json
+        target: /srv/.pronto/shell/routes/toast.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/slider.json
+        target: /srv/.pronto/shell/routes/slider.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/resizable.json
+        target: /srv/.pronto/shell/routes/resizable.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/command.json
+        target: /srv/.pronto/shell/routes/command.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/select.json
+        target: /srv/.pronto/shell/routes/select.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/breadcrumb.json
+        target: /srv/.pronto/shell/routes/breadcrumb.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/menu.json
+        target: /srv/.pronto/shell/routes/menu.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/sheet.json
+        target: /srv/.pronto/shell/routes/sheet.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/form.json
+        target: /srv/.pronto/shell/routes/form.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/table.json
+        target: /srv/.pronto/shell/routes/table.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/data-table.json
+        target: /srv/.pronto/shell/routes/data-table.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/navigation.json
+        target: /srv/.pronto/shell/routes/navigation.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/popover.json
+        target: /srv/.pronto/shell/routes/popover.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/input-otp.json
+        target: /srv/.pronto/shell/routes/input-otp.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/hover-card.json
+        target: /srv/.pronto/shell/routes/hover-card.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/chart.json
+        target: /srv/.pronto/shell/routes/chart.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/atoms.json
+        target: /srv/.pronto/shell/routes/atoms.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/composition.json
+        target: /srv/.pronto/shell/routes/composition.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/chat.json
+        target: /srv/.pronto/shell/routes/chat.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/questionnaire.json
+        target: /srv/.pronto/shell/routes/questionnaire.json
+      - action: rebuild
+        path: ../.pronto/shell/routes/calendar.json
+        target: /srv/.pronto/shell/routes/calendar.json
+      - action: rebuild
+        path: ../.pronto/shell/seed/calendar_cell.jsonl
+        target: /srv/shell/seed/calendar_cell.jsonl
+      - action: rebuild
+        path: ../.pronto/shell/seed/calendar_demo.jsonl
+        target: /srv/shell/seed/calendar_demo.jsonl
+      - action: rebuild
+        path: ../.pronto/shell/seed/chart_cursor.jsonl
+        target: /srv/shell/seed/chart_cursor.jsonl
+      - action: rebuild
+        path: ../.pronto/shell/seed/chart_point.jsonl
+        target: /srv/shell/seed/chart_point.jsonl
+      - action: rebuild
+        path: ../.pronto/shell/seed/chat_demo.jsonl
+        target: /srv/shell/seed/chat_demo.jsonl
+      - action: rebuild
+        path: ../.pronto/shell/seed/chat_row.jsonl
+        target: /srv/shell/seed/chat_row.jsonl
+      - action: rebuild
+        path: ../.pronto/shell/seed/command_demo.jsonl
+        target: /srv/shell/seed/command_demo.jsonl
+      - action: rebuild
+        path: ../.pronto/shell/seed/command_item.jsonl
+        target: /srv/shell/seed/command_item.jsonl
+      - action: rebuild
+        path: ../.pronto/shell/seed/data_cursor.jsonl
+        target: /srv/shell/seed/data_cursor.jsonl
+      - action: rebuild
+        path: ../.pronto/shell/seed/data_row.jsonl
+        target: /srv/shell/seed/data_row.jsonl
+      - action: rebuild
+        path: ../.pronto/shell/seed/nav_rail_item.jsonl
+        target: /srv/shell/seed/nav_rail_item.jsonl
+      - action: rebuild
+        path: ../.pronto/shell/seed/nav_state.jsonl
+        target: /srv/shell/seed/nav_state.jsonl
       - action: rebuild
         path: ../shell/design.css
         target: /srv/shell/design.css
@@ -297,8 +561,14 @@ services:
         path: ../ir.html
         target: /srv/docs/ir.html
       - action: rebuild
-        path: ../ir/card.css
-        target: /srv/docs/ir/card.css
+        path: ../.pronto/ir/card.css
+        target: /srv/docs/.pronto/ir/card.css
+      - action: rebuild
+        path: ../.pronto/ir/cards.js
+        target: /srv/docs/.pronto/ir/cards.js
+      - action: rebuild
+        path: ../.pronto/ir/cards.json
+        target: /srv/docs/.pronto/ir/cards.json
       - action: rebuild
         path: ../acceptance.md
         target: /srv/docs/acceptance.md
@@ -306,83 +576,83 @@ services:
         path: ../DESIGN.md
         target: /srv/docs/DESIGN.md
       - action: rebuild
-        path: ../ir/neighbourhood-accordion.svg
-        target: /srv/docs/ir/neighbourhood-accordion.svg
+        path: ../.pronto/ir/neighbourhood-accordion.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-accordion.svg
       - action: rebuild
-        path: ../ir/neighbourhood-app.svg
-        target: /srv/docs/ir/neighbourhood-app.svg
+        path: ../.pronto/ir/neighbourhood-app.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-app.svg
       - action: rebuild
-        path: ../ir/neighbourhood-calendar.svg
-        target: /srv/docs/ir/neighbourhood-calendar.svg
+        path: ../.pronto/ir/neighbourhood-calendar.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-calendar.svg
       - action: rebuild
-        path: ../ir/neighbourhood-chart.svg
-        target: /srv/docs/ir/neighbourhood-chart.svg
+        path: ../.pronto/ir/neighbourhood-chart.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-chart.svg
       - action: rebuild
-        path: ../ir/neighbourhood-chat.svg
-        target: /srv/docs/ir/neighbourhood-chat.svg
+        path: ../.pronto/ir/neighbourhood-chat.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-chat.svg
       - action: rebuild
-        path: ../ir/neighbourhood-checkbox.svg
-        target: /srv/docs/ir/neighbourhood-checkbox.svg
+        path: ../.pronto/ir/neighbourhood-checkbox.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-checkbox.svg
       - action: rebuild
-        path: ../ir/neighbourhood-combobox.svg
-        target: /srv/docs/ir/neighbourhood-combobox.svg
+        path: ../.pronto/ir/neighbourhood-combobox.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-combobox.svg
       - action: rebuild
-        path: ../ir/neighbourhood-command.svg
-        target: /srv/docs/ir/neighbourhood-command.svg
+        path: ../.pronto/ir/neighbourhood-command.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-command.svg
       - action: rebuild
-        path: ../ir/neighbourhood-composition.svg
-        target: /srv/docs/ir/neighbourhood-composition.svg
+        path: ../.pronto/ir/neighbourhood-composition.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-composition.svg
       - action: rebuild
-        path: ../ir/neighbourhood-data-table.svg
-        target: /srv/docs/ir/neighbourhood-data-table.svg
+        path: ../.pronto/ir/neighbourhood-data-table.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-data-table.svg
       - action: rebuild
-        path: ../ir/neighbourhood-form.svg
-        target: /srv/docs/ir/neighbourhood-form.svg
+        path: ../.pronto/ir/neighbourhood-form.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-form.svg
       - action: rebuild
-        path: ../ir/neighbourhood-input-otp.svg
-        target: /srv/docs/ir/neighbourhood-input-otp.svg
+        path: ../.pronto/ir/neighbourhood-input-otp.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-input-otp.svg
       - action: rebuild
-        path: ../ir/neighbourhood-menu.svg
-        target: /srv/docs/ir/neighbourhood-menu.svg
+        path: ../.pronto/ir/neighbourhood-menu.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-menu.svg
       - action: rebuild
-        path: ../ir/neighbourhood-navigation.svg
-        target: /srv/docs/ir/neighbourhood-navigation.svg
+        path: ../.pronto/ir/neighbourhood-navigation.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-navigation.svg
       - action: rebuild
-        path: ../ir/neighbourhood-pagination.svg
-        target: /srv/docs/ir/neighbourhood-pagination.svg
+        path: ../.pronto/ir/neighbourhood-pagination.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-pagination.svg
       - action: rebuild
-        path: ../ir/neighbourhood-picker.svg
-        target: /srv/docs/ir/neighbourhood-picker.svg
+        path: ../.pronto/ir/neighbourhood-picker.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-picker.svg
       - action: rebuild
-        path: ../ir/neighbourhood-questionnaire.svg
-        target: /srv/docs/ir/neighbourhood-questionnaire.svg
+        path: ../.pronto/ir/neighbourhood-questionnaire.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-questionnaire.svg
       - action: rebuild
-        path: ../ir/neighbourhood-radio-group.svg
-        target: /srv/docs/ir/neighbourhood-radio-group.svg
+        path: ../.pronto/ir/neighbourhood-radio-group.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-radio-group.svg
       - action: rebuild
-        path: ../ir/neighbourhood-resizable.svg
-        target: /srv/docs/ir/neighbourhood-resizable.svg
+        path: ../.pronto/ir/neighbourhood-resizable.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-resizable.svg
       - action: rebuild
-        path: ../ir/neighbourhood-select.svg
-        target: /srv/docs/ir/neighbourhood-select.svg
+        path: ../.pronto/ir/neighbourhood-select.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-select.svg
       - action: rebuild
-        path: ../ir/neighbourhood-slider.svg
-        target: /srv/docs/ir/neighbourhood-slider.svg
+        path: ../.pronto/ir/neighbourhood-slider.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-slider.svg
       - action: rebuild
-        path: ../ir/neighbourhood-switch.svg
-        target: /srv/docs/ir/neighbourhood-switch.svg
+        path: ../.pronto/ir/neighbourhood-switch.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-switch.svg
       - action: rebuild
-        path: ../ir/neighbourhood-table.svg
-        target: /srv/docs/ir/neighbourhood-table.svg
+        path: ../.pronto/ir/neighbourhood-table.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-table.svg
       - action: rebuild
-        path: ../ir/neighbourhood-tabs.svg
-        target: /srv/docs/ir/neighbourhood-tabs.svg
+        path: ../.pronto/ir/neighbourhood-tabs.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-tabs.svg
       - action: rebuild
-        path: ../ir/neighbourhood-toast.svg
-        target: /srv/docs/ir/neighbourhood-toast.svg
+        path: ../.pronto/ir/neighbourhood-toast.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-toast.svg
       - action: rebuild
-        path: ../ir/neighbourhood-toggle-group.svg
-        target: /srv/docs/ir/neighbourhood-toggle-group.svg
+        path: ../.pronto/ir/neighbourhood-toggle-group.svg
+        target: /srv/docs/.pronto/ir/neighbourhood-toggle-group.svg
       - action: rebuild
         path: ../robots.txt
         target: /srv/robots.txt

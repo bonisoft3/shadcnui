@@ -1,0 +1,22 @@
+{
+  "path": "/toast",
+  "screen": "toast",
+  "nav": {
+    "label": "Toast",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css"
+    ],
+    "html": "shell/screens/toast.html",
+    "css": "shell/screens/toast.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "populated",
+    "populated-dark"
+  ]
+}
