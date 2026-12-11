@@ -1,6 +1,7 @@
 {
   "path": "/combobox",
   "screen": "combobox",
+  "offlineReads": "local",
   "nav": {
     "label": "Combobox",
     "strip": false

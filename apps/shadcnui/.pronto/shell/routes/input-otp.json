@@ -1,6 +1,7 @@
 {
   "path": "/input-otp",
   "screen": "input-otp",
+  "offlineReads": "local",
   "nav": {
     "label": "Input OTP",
     "strip": false

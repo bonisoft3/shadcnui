@@ -1,6 +1,7 @@
 {
   "path": "/pagination",
   "screen": "pagination",
+  "offlineReads": "local",
   "nav": {
     "label": "Pagination",
     "strip": false

@@ -1,6 +1,7 @@
 {
   "path": "/menu",
   "screen": "menu",
+  "offlineReads": "local",
   "nav": {
     "label": "Menu",
     "strip": false

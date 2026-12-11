@@ -1,6 +1,7 @@
 {
   "path": "/",
   "screen": "catalog",
+  "offlineReads": "local",
   "nav": {
     "label": "Components"
   },

@@ -1,6 +1,7 @@
 {
   "path": "/slider",
   "screen": "slider",
+  "offlineReads": "local",
   "nav": {
     "label": "Slider",
     "strip": false

@@ -1,6 +1,7 @@
 {
   "path": "/accordion",
   "screen": "accordion",
+  "offlineReads": "local",
   "nav": {
     "label": "Accordion",
     "strip": false

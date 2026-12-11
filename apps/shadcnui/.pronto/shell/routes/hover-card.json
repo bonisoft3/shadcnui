@@ -1,6 +1,7 @@
 {
   "path": "/hover-card",
   "screen": "hover-card",
+  "offlineReads": "local",
   "nav": {
     "label": "Hover card",
     "strip": false

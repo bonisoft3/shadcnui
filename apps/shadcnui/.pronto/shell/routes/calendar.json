@@ -1,6 +1,7 @@
 {
   "path": "/calendar",
   "screen": "calendar",
+  "offlineReads": "local",
   "nav": {
     "label": "Calendar",
     "strip": false

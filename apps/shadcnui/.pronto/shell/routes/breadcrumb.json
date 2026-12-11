@@ -1,6 +1,7 @@
 {
   "path": "/breadcrumb",
   "screen": "breadcrumb",
+  "offlineReads": "local",
   "nav": {
     "label": "Breadcrumb",
     "strip": false

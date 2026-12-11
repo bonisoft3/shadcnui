@@ -1,6 +1,7 @@
 {
   "path": "/chat",
   "screen": "chat",
+  "offlineReads": "local",
   "nav": {
     "label": "Message · Bubble · Marker · Attachment · Scroller",
     "strip": false

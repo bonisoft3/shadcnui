@@ -1,6 +1,7 @@
 {
   "path": "/command",
   "screen": "command",
+  "offlineReads": "local",
   "nav": {
     "label": "Command",
     "strip": false

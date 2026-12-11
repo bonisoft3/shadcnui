@@ -1,6 +1,7 @@
 {
   "path": "/popover",
   "screen": "popover",
+  "offlineReads": "local",
   "nav": {
     "label": "Popover",
     "strip": false

@@ -1,6 +1,7 @@
 {
   "path": "/form",
   "screen": "form",
+  "offlineReads": "local",
   "nav": {
     "label": "Form",
     "strip": false

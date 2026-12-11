@@ -1,6 +1,7 @@
 {
   "path": "/switch",
   "screen": "switch",
+  "offlineReads": "local",
   "nav": {
     "label": "Switch",
     "strip": false

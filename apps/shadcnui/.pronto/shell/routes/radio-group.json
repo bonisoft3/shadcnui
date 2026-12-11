@@ -1,6 +1,7 @@
 {
   "path": "/radio-group",
   "screen": "radio-group",
+  "offlineReads": "local",
   "nav": {
     "label": "Radio group",
     "strip": false

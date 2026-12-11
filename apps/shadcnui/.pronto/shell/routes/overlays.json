@@ -1,6 +1,7 @@
 {
   "path": "/overlays",
   "screen": "overlays",
+  "offlineReads": "local",
   "nav": {
     "label": "Overlays",
     "strip": false

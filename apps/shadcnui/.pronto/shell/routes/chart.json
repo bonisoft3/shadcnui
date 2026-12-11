@@ -1,6 +1,7 @@
 {
   "path": "/chart",
   "screen": "chart",
+  "offlineReads": "local",
   "nav": {
     "label": "Chart",
     "strip": false

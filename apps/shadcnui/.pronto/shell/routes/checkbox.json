@@ -1,6 +1,7 @@
 {
   "path": "/checkbox",
   "screen": "checkbox",
+  "offlineReads": "local",
   "nav": {
     "label": "Checkbox",
     "strip": false

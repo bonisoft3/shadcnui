@@ -1,6 +1,7 @@
 {
   "path": "/table",
   "screen": "table",
+  "offlineReads": "local",
   "nav": {
     "label": "Table",
     "strip": false

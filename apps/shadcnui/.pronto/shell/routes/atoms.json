@@ -1,6 +1,7 @@
 {
   "path": "/atoms",
   "screen": "atoms",
+  "offlineReads": "local",
   "nav": {
     "label": "Empty · Spinner · Kbd · Typography",
     "strip": false

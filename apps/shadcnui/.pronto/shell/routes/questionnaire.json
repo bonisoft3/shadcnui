@@ -1,6 +1,7 @@
 {
   "path": "/questionnaire",
   "screen": "questionnaire",
+  "offlineReads": "local",
   "nav": {
     "label": "Questionnaire",
     "strip": false

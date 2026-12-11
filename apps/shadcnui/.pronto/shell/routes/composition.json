@@ -1,6 +1,7 @@
 {
   "path": "/composition",
   "screen": "composition",
+  "offlineReads": "local",
   "nav": {
     "label": "Item · Input group · Button group",
     "strip": false

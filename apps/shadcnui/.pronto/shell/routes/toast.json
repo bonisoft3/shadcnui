@@ -1,6 +1,7 @@
 {
   "path": "/toast",
   "screen": "toast",
+  "offlineReads": "local",
   "nav": {
     "label": "Toast",
     "strip": false

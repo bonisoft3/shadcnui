@@ -1,6 +1,7 @@
 {
   "path": "/toggle-group",
   "screen": "toggle-group",
+  "offlineReads": "local",
   "nav": {
     "label": "Toggle group",
     "strip": false

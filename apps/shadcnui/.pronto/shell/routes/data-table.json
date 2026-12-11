@@ -1,6 +1,7 @@
 {
   "path": "/data-table",
   "screen": "data-table",
+  "offlineReads": "local",
   "nav": {
     "label": "Data",
     "strip": false

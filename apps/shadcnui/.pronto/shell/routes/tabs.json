@@ -1,6 +1,7 @@
 {
   "path": "/tabs",
   "screen": "tabs",
+  "offlineReads": "local",
   "nav": {
     "label": "Tabs",
     "strip": false

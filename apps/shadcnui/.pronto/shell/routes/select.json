@@ -1,6 +1,7 @@
 {
   "path": "/select",
   "screen": "select",
+  "offlineReads": "local",
   "nav": {
     "label": "Select",
     "strip": false

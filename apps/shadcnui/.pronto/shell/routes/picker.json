@@ -1,6 +1,7 @@
 {
   "path": "/picker",
   "screen": "picker",
+  "offlineReads": "local",
   "nav": {
     "label": "Picker",
     "strip": false

@@ -1,6 +1,7 @@
 {
   "path": "/resizable",
   "screen": "resizable",
+  "offlineReads": "local",
   "nav": {
     "label": "Resizable",
     "strip": false

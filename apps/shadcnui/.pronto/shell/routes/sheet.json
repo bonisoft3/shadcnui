@@ -1,6 +1,7 @@
 {
   "path": "/sheet",
   "screen": "sheet",
+  "offlineReads": "local",
   "nav": {
     "label": "Sheet",
     "strip": false

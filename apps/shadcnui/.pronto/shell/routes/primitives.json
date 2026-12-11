@@ -1,6 +1,7 @@
 {
   "path": "/primitives",
   "screen": "primitives",
+  "offlineReads": "local",
   "nav": {
     "label": "Primitives",
     "strip": false
