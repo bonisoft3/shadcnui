@@ -118,7 +118,7 @@
     ".pronto/shell/seed/data_row.jsonl",
     ".pronto/shell/seed/nav_rail_item.jsonl",
     ".pronto/shell/seed/nav_state.jsonl",
-    ".say.yaml",
+    ".say.json",
     ".vscode/tasks.json",
     "bayt.cue",
     "brief.html",

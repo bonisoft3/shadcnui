@@ -11,7 +11,7 @@
 package shadcnui
 
 import (
-	pronto "bonisoft.org/plugins/pronto"
+	pronto "github.com/bonisoft3/pronto"
 
 	components "bonisoft.org/apps/shadcnui/components"
 )

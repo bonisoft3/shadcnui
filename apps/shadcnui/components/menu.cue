@@ -26,7 +26,7 @@ import (
 	"list"
 	"strings"
 
-	omni "bonisoft.org/plugins/omnishell/components"
+	omni "github.com/bonisoft3/omnishell/components"
 )
 
 // The wrapper for items that carry no region of their own. The heading's id is

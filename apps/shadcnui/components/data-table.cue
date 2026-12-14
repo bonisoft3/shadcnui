@@ -31,8 +31,8 @@ import (
 	"list"
 	"strings"
 
-	omni "bonisoft.org/plugins/omnishell/components"
-	terminal "bonisoft.org/plugins/omnishell:terminal"
+	omni "github.com/bonisoft3/omnishell/components"
+	terminal "github.com/bonisoft3/omnishell:terminal"
 )
 
 // One column, in both places a column appears. No control field: nothing here

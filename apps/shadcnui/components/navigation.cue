@@ -13,7 +13,7 @@ package components
 import (
 	"strings"
 
-	omni "bonisoft.org/plugins/omnishell/components"
+	omni "github.com/bonisoft3/omnishell/components"
 )
 
 // The rail's list. Two regions deep, because the projection's `eq` resolves

@@ -26,7 +26,7 @@ package components
 import (
 	"strings"
 
-	omni "bonisoft.org/plugins/omnishell/components"
+	omni "github.com/bonisoft3/omnishell/components"
 )
 
 // The alphabet a typed option is spelled in, stated once for every control
